@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "source": "Illinois Petroleum Resources Board",
+    "source_url": "https://illinoispetroleumresourcesboard.org/2025/02/07/illinois-oil-production-increased-slightly-in-2024/",
+    "access_date": "2026-03-25",
+    "jurisdiction": "Illinois, county-level",
+    "primary_year": 2024,
+    "methodology": "Based on purchaser reports, not operator-reported production. IL does not collect production data from operators.",
+    "known_gaps": [
+      "Minor producing counties may be undercounted",
+      "Production from fields crossing county boundaries attributed to single county",
+      "No well-level production data available"
+    ],
+    "notes": "First year-over-year increase since 2018. Top 15 counties = 90% of state production."
+  },
+  "state_totals": {
+    "2024": {
+      "barrels": 7212196,
+      "change_pct": 0.39,
+      "source_note": "IPRB 2024 annual report"
+    },
+    "2025": {
+      "barrels": 6774035,
+      "change_pct": -6.1,
+      "source_note": "IPRB 2025 annual report",
+      "confidence": "[ESTIMATE] — 2025 figures may be preliminary"
+    }
+  },
+  "historical": {
+    "peak_year": "early 1940s",
+    "peak_barrels_approx": 100000000,
+    "peak_note": "[ESTIMATE] — approximate; 'more than 100 million barrels annually' per IDNR",
+    "cumulative_barrels": 3770000000,
+    "cumulative_note": "Since commercial production began in 1905. Source: IPRB.",
+    "first_commercial_year": 1905,
+    "first_discovery_year": 1886
+  },
+  "refining": {
+    "capacity_bbl_per_day": 1000000,
+    "capacity_note": "Nearly 1 million barrels per calendar day",
+    "national_rank": 4,
+    "refineries": 4,
+    "source": "EIA Illinois State Energy Profile",
+    "source_url": "https://www.eia.gov/state/index.php?sid=IL"
+  },
+  "counties": {
+    "White": {
+      "fips": "17193",
+      "production_2024": 2201158,
+      "production_2025": 2100336,
+      "change_2024_bbl": 261000,
+      "state_share_pct": 30.5,
+      "note": "Largest increase in 2024; highest since 2020"
+    },
+    "Marion": {
+      "fips": "17121",
+      "production_2024": 702950,
+      "note": "Second-highest producer"
+    },
+    "Crawford": {
+      "fips": "17033",
+      "production_2024": 583303,
+      "note": "Third-highest producer"
+    },
+    "Wabash": {
+      "fips": "17185",
+      "production_2024": null,
+      "note": "Top 5 producer; exact figure not published individually"
+    },
+    "Fayette": {
+      "fips": "17051",
+      "production_2024": null,
+      "note": "Top 5 producer; exact figure not published individually"
+    },
+    "Franklin": {
+      "fips": "17055",
+      "production_2024": null,
+      "note": "Top 15 producer"
+    },
+    "Lawrence": {
+      "fips": "17101",
+      "production_2024": null,
+      "note": "Top 15 producer"
+    },
+    "Clay": {
+      "fips": "17025",
+      "production_2024": null,
+      "note": "Top 15 producer"
+    },
+    "Hamilton": {
+      "fips": "17065",
+      "production_2024": null,
+      "note": "Top 15 producer"
+    },
+    "Wayne": {
+      "fips": "17191",
+      "production_2024": null,
+      "note": "Top 15 producer"
+    },
+    "Richland": {
+      "fips": "17159",
+      "production_2024": null,
+      "note": "Top 15 producer"
+    },
+    "Clark": {
+      "fips": "17023",
+      "production_2024": null,
+      "note": "Top 15 producer"
+    },
+    "Jasper": {
+      "fips": "17079",
+      "production_2024": null,
+      "note": "Top 15 producer"
+    },
+    "Jefferson": {
+      "fips": "17081",
+      "production_2024": null,
+      "change_2024_bbl": 22900,
+      "note": "Top 15 producer; gained 22,900 bbl in 2024"
+    },
+    "Gallatin": {
+      "fips": "17059",
+      "production_2024": null,
+      "note": "Top 15 producer"
+    },
+    "Edwards": {
+      "fips": "17047",
+      "production_2024": null,
+      "change_2024_bbl": 7700,
+      "note": "Gained 7,700 bbl in 2024"
+    },
+    "Sangamon": {
+      "fips": "17167",
+      "production_2024": 50186,
+      "change_2025_bbl": 135000,
+      "change_2025_note": "Largest increase in 2025 (135K bbl)",
+      "note": "More than doubled output in 2024"
+    },
+    "Monroe": {
+      "fips": "17133",
+      "production_2024": null,
+      "change_2024_bbl": 2500,
+      "note": "Gained 2,500 bbl in 2024"
+    },
+    "Saline": {
+      "fips": "17165",
+      "production_2024": null,
+      "change_2024_bbl": 600,
+      "note": "Gained 600 bbl in 2024"
+    },
+    "Schuyler": {
+      "fips": "17169",
+      "production_2024": null,
+      "change_2024_bbl": 500,
+      "note": "Gained 500 bbl in 2024"
+    }
+  },
+  "top_15_rank": [
+    "White", "Marion", "Crawford", "Wabash", "Fayette",
+    "Franklin", "Lawrence", "Clay", "Hamilton", "Wayne",
+    "Richland", "Clark", "Jasper", "Jefferson", "Gallatin"
+  ],
+  "county_support_resolutions": 18
+}

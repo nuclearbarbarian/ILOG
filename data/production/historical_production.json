@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "description": "Approximate annual Illinois crude oil production at selected years, in millions of barrels",
+    "sources": [
+      "EIA Illinois State Energy Profile (historical)",
+      "Illinois Petroleum Resources Board annual reports"
+    ],
+    "source_urls": [
+      "https://www.eia.gov/state/index.php?sid=IL",
+      "https://illinoispetroleumresourcesboard.org/"
+    ],
+    "access_date": "2026-03-25",
+    "confidence": "[ESTIMATE] — Selected-year approximations from EIA and IPRB trend data, not a complete annual time series",
+    "known_gaps": [
+      "Values between selected years are interpolated by the chart, not from source data",
+      "Pre-1960 figures are approximate due to limited historical reporting"
+    ],
+    "unit": "millions of barrels"
+  },
+  "points": [
+    { "year": 1940, "val": 97 },
+    { "year": 1942, "val": 100 },
+    { "year": 1945, "val": 75 },
+    { "year": 1950, "val": 60 },
+    { "year": 1955, "val": 80 },
+    { "year": 1960, "val": 78 },
+    { "year": 1965, "val": 70 },
+    { "year": 1970, "val": 50 },
+    { "year": 1975, "val": 30 },
+    { "year": 1980, "val": 28 },
+    { "year": 1985, "val": 28 },
+    { "year": 1990, "val": 22 },
+    { "year": 1995, "val": 18 },
+    { "year": 2000, "val": 15 },
+    { "year": 2005, "val": 12 },
+    { "year": 2010, "val": 10 },
+    { "year": 2015, "val": 9 },
+    { "year": 2018, "val": 8 },
+    { "year": 2020, "val": 7 },
+    { "year": 2022, "val": 7 },
+    { "year": 2024, "val": 7.2 }
+  ]
+}

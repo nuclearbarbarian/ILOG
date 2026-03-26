@@ -1,0 +1,243 @@
+{
+  "metadata": {
+    "sources": [
+      {
+        "name": "IDNR Office of Oil & Gas Resource Management",
+        "url": "https://dnr.illinois.gov/oilandgas/programsandregulations.html",
+        "access_date": "2026-03-25",
+        "type": "primary_government"
+      },
+      {
+        "name": "FAI State Permitting Playbook Part 2",
+        "url": "https://www.thefai.org/posts/the-state-permitting-playbook",
+        "access_date": "2026-03-25",
+        "type": "advocacy",
+        "affiliation": "Foundation for American Innovation"
+      },
+      {
+        "name": "NPR Illinois — Orphan Well Liability",
+        "url": "https://www.nprillinois.org/illinois/2026-02-09/taxpayers-could-be-on-the-hook-for-millions-in-cleanup-costs-from-oil-and-gas-wells",
+        "access_date": "2026-03-25",
+        "type": "news_secondary"
+      },
+      {
+        "name": "Illinois General Assembly — Oil and Gas Act",
+        "url": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=1391&ChapterID=24",
+        "access_date": "2026-03-25",
+        "type": "primary_government"
+      }
+    ],
+    "jurisdiction": "Illinois",
+    "known_gaps": [
+      "FAI scorecard letter grades not clearly extractable from PDF tables",
+      "IDNR does not publish well-level orphan well locations",
+      "Permit processing time data uses date-of-complete-application, not date-of-submission"
+    ]
+  },
+  "key_statutes": {
+    "oil_and_gas_act": {
+      "citation": "225 ILCS 725",
+      "name": "Illinois Oil and Gas Act",
+      "scope": "Drilling, construction, operation, plugging of production wells, Class II injection wells, gas storage wells",
+      "admin_rules": "62 Ill. Admin. Code 240"
+    },
+    "hydraulic_fracturing_act": {
+      "citation": "225 ILCS 732",
+      "name": "Hydraulic Fracturing Regulatory Act",
+      "scope": "High-volume horizontal hydraulic fracturing operations",
+      "admin_rules": "62 Ill. Admin. Code 245",
+      "note": "No HVHF permits have been issued since enactment"
+    },
+    "public_lands_act": {
+      "citation": "5 ILCS 615",
+      "name": "Oil and Gas Wells on Public Lands Act",
+      "scope": "Leasing of state-owned lands for oil and gas development",
+      "admin_rules": "62 Ill. Admin. Code 250"
+    },
+    "endangered_species_act": {
+      "citation": "520 ILCS 10",
+      "name": "Illinois Endangered Species Protection Act",
+      "scope": "Prohibits take of state-listed species; formal consultation requirement for agency actions",
+      "admin_agency": "IDNR",
+      "consultation_system": "EcoCAT",
+      "note": "FAI recommends removing formal consultation requirement — unusual among states"
+    }
+  },
+  "well_statistics": {
+    "total_drilled_since_1850s": 155000,
+    "currently_operating_production": 23400,
+    "injection_wells": 6535,
+    "gas_storage_wells": 1078,
+    "actively_monitored": 30000,
+    "orphan_wells": 4050,
+    "plugging_restoration_fund_enrolled": 3991,
+    "source": "IDNR via NPR Illinois (Feb 2026)",
+    "source_url": "https://www.nprillinois.org/illinois/2026-02-09/taxpayers-could-be-on-the-hook-for-millions-in-cleanup-costs-from-oil-and-gas-wells"
+  },
+  "permitting": {
+    "permit_fee_drill_or_convert": {
+      "pre_2025": 300,
+      "post_2025": 400,
+      "unit": "USD per permit"
+    },
+    "permit_fee_test_well": {
+      "pre_2025": 300,
+      "post_2025": 400,
+      "unit": "USD per permit"
+    },
+    "temporary_abandonment_fee": {
+      "amount": 100,
+      "unit": "USD per well per year"
+    },
+    "surety_bond": {
+      "pre_2025": 5000,
+      "post_2025_sb2463": 10000,
+      "unit": "USD per well",
+      "blanket_bond_avg_cost": 1000,
+      "note": "SB 2463 (2025) broadened bonding to new permittees and those with payment failures in preceding 5 years"
+    },
+    "permit_processing_note": "IEPA defines time-to-approval from date of complete application, not date of original submission — makes comparison with other states difficult"
+  },
+  "obstacles": [
+    {
+      "id": "bonding_gap",
+      "title": "Bonding vs. Plugging Cost Gap",
+      "summary": "Surety bond of $10,000/well covers only ~10% of estimated $100,000 plugging cost",
+      "bond_amount": 10000,
+      "plugging_cost_est": 100000,
+      "gap_pct": 90,
+      "source": "NPR Illinois (Feb 2026)"
+    },
+    {
+      "id": "no_production_data",
+      "title": "No Operator-Reported Production Data",
+      "summary": "Illinois does not collect production data from operators, making it nearly impossible to distinguish active from inactive wells. Unique among significant oil-producing states.",
+      "source": "NPR Illinois, citing IDNR officials"
+    },
+    {
+      "id": "orphan_well_liability",
+      "title": "Orphan Well Liability",
+      "summary": "4,050 orphan wells with estimated total liability exceeding $1 billion. Current PRF budget of $64.8M/yr (mostly federal grants) covers only a fraction.",
+      "orphan_wells": 4050,
+      "estimated_liability_usd": 1000000000,
+      "annual_budget_usd": 64800000,
+      "budget_source": "Mostly federal grants",
+      "confidence": "[ESTIMATE] — liability figure from Northwestern/ClientEarth report (advocacy-adjacent)",
+      "source": "NPR Illinois (Feb 2026)"
+    },
+    {
+      "id": "hvhf_permitting",
+      "title": "Hydraulic Fracturing Permitting Regime",
+      "summary": "The Hydraulic Fracturing Regulatory Act (225 ILCS 732) created a separate, stricter permitting regime for HVHF. No permits have been issued since enactment.",
+      "permits_issued": 0,
+      "source": "IDNR"
+    },
+    {
+      "id": "sesa_consultation",
+      "title": "Endangered Species Consultation Burden",
+      "summary": "Illinois requires formal agency consultation via EcoCAT for actions affecting listed species — unusual among states. FAI recommends removing this requirement.",
+      "source": "FAI State Permitting Playbook Part 2, pp. 64-65",
+      "confidence": "[SECONDARY] — FAI recommendation, advocacy source"
+    },
+    {
+      "id": "co2_infrastructure",
+      "title": "No CO₂ Pipeline Infrastructure",
+      "summary": "Zero commercial CO₂-EOR projects in the IL Basin despite 0.9–1.3B bbl technically recoverable (NETL 2021). No CO₂ pipeline exists — the $3.2B Heartland Greenway was cancelled in 2023. ADM's Decatur project proved injection feasibility but targets saline storage, not EOR.",
+      "source": "NETL Basin Oriented Strategies (2021); Navigator CO₂ Ventures (Oct 2023); NETL MGSC Phase III (Decatur); IRA §45Q",
+      "confidence": "[GAP] — no published economic analysis incorporating enhanced 45Q credits for IL Basin CO₂-EOR"
+    }
+  ],
+  "strengths": [
+    {
+      "id": "lifetime_permits",
+      "title": "Lifetime Permit System",
+      "summary": "Nonsynthetic minor sources get lifetime permits upon registry. Additional categories (grain elevators, boilers, concrete batch plants, etc.) eligible. No renewal or reapplication required.",
+      "source": "FAI State Permitting Playbook Part 2, p. 61"
+    },
+    {
+      "id": "permitting_speed",
+      "title": "Fast Permit Processing",
+      "summary": "CAA and CWA permits issued well within statutory guidelines — in most cases under one-third (CAA) or one-half (CWA) of statutory maximum.",
+      "source": "FAI State Permitting Playbook Part 2, pp. 60-63",
+      "caveat": "Time measured from complete-application date, not submission date"
+    },
+    {
+      "id": "no_sepa",
+      "title": "No State Environmental Policy Act",
+      "summary": "Illinois does not have a SEPA, removing one layer of environmental review that exists in other states.",
+      "source": "FAI State Permitting Playbook Part 2, p. 60"
+    },
+    {
+      "id": "refining_capacity",
+      "title": "4th-Ranked Refining Capacity",
+      "summary": "Illinois's 4 refineries can process nearly 1 million barrels per day — 4th nationally behind TX, LA, CA. Domestic demand infrastructure already exists.",
+      "source": "EIA Illinois State Energy Profile"
+    },
+    {
+      "id": "pals_in_sip",
+      "title": "PALs Incorporated in SIP",
+      "summary": "Plant-wide Applicability Limits are in the State Implementation Plan, though none are currently in use. Potential for streamlined permitting if industry adopts them.",
+      "source": "FAI State Permitting Playbook Part 2, p. 60"
+    }
+  ],
+  "basin_resources": {
+    "known_reservoirs": {
+      "source": "ISGS/DOE research (multiple studies); NETL Basin Oriented Strategies for CO2 Enhanced Oil Recovery: Illinois and Michigan Basins (2021)",
+      "confidence": "[ESTIMATE] — ranges span multiple studies and methodologies",
+      "original_oil_in_place_bbl": 14100000000,
+      "cumulative_production_bbl": 3400000000,
+      "recovery_rate_pct": 24,
+      "bypassed_mobile_oil_bbl_low": 1000000000,
+      "bypassed_mobile_oil_bbl_high": 4100000000,
+      "co2_eor_recoverable_bbl_low": 900000000,
+      "co2_eor_recoverable_bbl_high": 1300000000,
+      "cypress_roz_recoverable_mmbbl": "144–196",
+      "cypress_roz_source": "Webb (2019), ISGS/DOE — Cypress Sandstone residual oil zone play only"
+    },
+    "undiscovered_conventional": {
+      "source": "USGS Fact Sheet 2007-3058",
+      "confidence": "[DATED: 2007-06] — no updated assessment published or scheduled",
+      "usgs_undiscovered_oil_mmbbl": 214,
+      "usgs_undiscovered_gas_tcf": 4.65,
+      "usgs_undiscovered_ngl_mmbbl": 24,
+      "note": "Measures probabilistic undiscovered conventional accumulations — a different category than EOR recovery from known reservoirs"
+    },
+    "associated_gas_tcf": 4
+  },
+  "fai_permitting_analysis": {
+    "source": "FAI State Permitting Playbook Part 2 (Nov 2025), pp. 60-65",
+    "confidence": "[SECONDARY] — advocacy think tank",
+    "sepa": {
+      "status": "Illinois does not have a SEPA",
+      "recommendation": "N/A"
+    },
+    "clean_air_act": {
+      "pals_in_sip": true,
+      "pals_in_use": false,
+      "pal_guidance": false,
+      "pbr_registration_permits": true,
+      "general_permits": "Yes (limited — 2 categories, both concrete batch plants)",
+      "other": "Lifetime permits",
+      "key_issue": "Zero PALs in use despite being in SIP — suggests lack of industry awareness or IEPA guidance",
+      "recommendation": "Publish PAL guidance, mandate annual reporting on uptake, change 'may renew' to 'shall renew'"
+    },
+    "clean_water_act": {
+      "section_404_assumption": false,
+      "npdes_authority": true,
+      "npdes_general_permits": 11,
+      "recommendation": "Expand general permit program to additional facility types"
+    },
+    "state_endangered_species_act": {
+      "has_sesa": true,
+      "consultation_required": true,
+      "critical_habitat_designation": true,
+      "incidental_take_permit": true,
+      "key_issue": "Formal consultation requirement via EcoCAT is unusual among states and creates regulatory delays",
+      "recommendation": "Remove formal consultation requirement; shift to Conservation Agreements and Programmatic Conservation Benefit Agreements"
+    },
+    "permitting_dashboard": {
+      "has_dashboard": true,
+      "real_time_tracking": false
+    }
+  }
+}

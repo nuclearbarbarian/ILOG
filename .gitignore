@@ -1,0 +1,16 @@
+# Raw source data (large ZIPs, shapefiles) — see data/SOURCES.md for provenance
+data/raw/
+
+# Claude Code local settings
+.claude/
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor
+*.swp
+*.swo

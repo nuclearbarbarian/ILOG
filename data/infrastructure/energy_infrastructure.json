@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "description": "Illinois downstream energy infrastructure and generation data",
+    "sources": [
+      "EIA Illinois State Energy Profile (2024)",
+      "EIA Refinery Capacity Report (Jan 2025)",
+      "EIA Petroleum Data Navigator — PADD 2 movements",
+      "EIA Form 860 — Power plant data via US Energy Atlas ArcGIS"
+    ],
+    "access_date": "2026-03-25",
+    "confidence": "High for capacity figures (EIA primary data); [ESTIMATE] for product flow percentages"
+  },
+  "refining": {
+    "source": "EIA Refinery Capacity Report (Jan 2025); EIA Illinois State Energy Profile",
+    "total_capacity_bbl_day": 1057500,
+    "national_rank": 4,
+    "national_rank_behind": "Texas, Louisiana, California",
+    "num_refineries": 4,
+    "state_production_bbl_day": 19760,
+    "refining_to_production_ratio": "~54:1",
+    "note": "Illinois processes roughly 54 times more crude than it produces. Domestic refining demand infrastructure far exceeds upstream supply.",
+    "products": [
+      "Motor gasoline",
+      "Distillate fuel oil (diesel)",
+      "Jet fuel / kerosene",
+      "Liquefied petroleum gases",
+      "Petrochemical feedstocks"
+    ]
+  },
+  "gas_generation": {
+    "source": "EIA Illinois State Energy Profile (2024); EIA Form 860",
+    "source_url": "https://www.eia.gov/electricity/state/illinois/",
+    "total_gas_capacity_mw": 14185,
+    "plants_over_25mw": 40,
+    "pct_of_state_generation": 17,
+    "pct_note": "Approximate; share has grown rapidly — gas overtook coal as IL's #2 electricity source in 2023",
+    "generation_mix": {
+      "nuclear_pct": 54,
+      "gas_pct": 17,
+      "wind_pct": 13,
+      "coal_pct": 10,
+      "solar_and_other_pct": 6
+    },
+    "confidence": "[ESTIMATE] — generation share varies by year; MW capacity is exact from EIA Form 860",
+    "known_gaps": "Generation share is approximate 2024 figure. Actual dispatch varies seasonally."
+  },
+  "product_flows": {
+    "source": "EIA Petroleum Data Navigator — Movements by Pipeline, Tanker, Barge, and Rail between PAD Districts",
+    "source_url": "https://www.eia.gov/dnav/pet/pet_move_ptb_a2_r20_epp0_Mbbl_m.htm",
+    "confidence": "[ESTIMATE] — PADD 2 aggregate, not Illinois-specific",
+    "padd": "PADD 2 (Midwest)",
+    "crude_supply": "Primarily Canadian crude (via Enbridge pipelines from Alberta) and domestic crude from Gulf Coast (PADD 3) and Midcontinent",
+    "product_distribution": "Refined products serve Midwest markets — Illinois, Indiana, Wisconsin, Iowa, Missouri. Chicago area is the primary demand center.",
+    "key_pipelines": [
+      "Enbridge Lakehead System (crude, from Canada)",
+      "Explorer Pipeline (products, from Gulf Coast)",
+      "Enterprise / BP product pipelines (regional distribution)"
+    ],
+    "known_gaps": "EIA PADD data covers all of Midwest, not Illinois alone. State-level product flow data not publicly available at this granularity."
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "description": "Petroleum refineries in Illinois",
+    "source": "EIA Refinery Capacity Report (Jan 2025); EPA Facility Registry (coordinates)",
+    "source_url": "https://www.eia.gov/petroleum/refinerycapacity/",
+    "access_date": "2026-03-25",
+    "confidence": "High — capacity from EIA Refinery Capacity Report. Individual capacities rounded; EIA total is 1,057,500 bbl/cd. Coordinates from EPA Facility Registry cross-checked against satellite imagery.",
+    "known_gaps": "Capacity figures are atmospheric crude distillation capacity (barrels per calendar day). Actual throughput varies."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "ExxonMobil Joliet Refinery",
+        "operator": "ExxonMobil",
+        "capacity_bbl_day": 275000,
+        "city": "Channahon",
+        "county": "Will",
+        "products": [
+          "Motor gasoline",
+          "Distillate fuel oil",
+          "Jet fuel",
+          "Petrochemical feedstocks"
+        ],
+        "note": "Second-largest in Illinois. Built 1972; one of the newest US refineries.",
+        "source": "EIA Refinery Capacity Report (Jan 2025)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.18325,
+          41.41462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "CITGO Lemont Refinery",
+        "operator": "CITGO Petroleum",
+        "capacity_bbl_day": 183000,
+        "city": "Lemont",
+        "county": "Will",
+        "products": [
+          "Motor gasoline",
+          "Diesel",
+          "Jet fuel",
+          "Hydrocarbon solvents"
+        ],
+        "note": "Owned by CITGO (PDVSA subsidiary)",
+        "source": "EIA Refinery Capacity Report (Jan 2025)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.0014,
+          41.6506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Phillips 66 Wood River Refinery",
+        "operator": "Phillips 66",
+        "capacity_bbl_day": 346000,
+        "city": "Roxana",
+        "county": "Madison",
+        "products": [
+          "Motor gasoline",
+          "Distillate fuel oil",
+          "Jet fuel",
+          "LPG"
+        ],
+        "note": "Largest capacity in Illinois. Phillips 66 acquired Cenovus's 50% stake in late 2025.",
+        "source": "EIA Refinery Capacity Report (Jan 2025)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.0660,
+          38.8410
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Marathon Robinson Refinery",
+        "operator": "Marathon Petroleum",
+        "capacity_bbl_day": 253000,
+        "city": "Robinson",
+        "county": "Crawford",
+        "products": [
+          "Motor gasoline",
+          "Distillates",
+          "Propane/NGL",
+          "Petrochemicals",
+          "Petroleum coke"
+        ],
+        "note": "Located in Crawford County, one of the state's top oil-producing counties",
+        "source": "EIA Refinery Capacity Report (Jan 2025)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.71692,
+          38.99704
+        ]
+      }
+    }
+  ]
+}

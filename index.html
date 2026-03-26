@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Illinois Oil &amp; Gas: Opportunity &amp; Obstacles</title>
+
+  <!-- MapLibre GL JS -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <!-- PMTiles protocol (registered now, used when PMTiles layers are added) -->
+  <script src="https://unpkg.com/pmtiles@3.2.0/dist/pmtiles.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <h1 class="header__title">Illinois Oil &amp; Gas</h1>
+      <p class="header__subtitle">Opportunity &amp; Obstacles in the Illinois Basin</p>
+    </div>
+    <div class="header__meta">
+      <div>Data current as of 2024</div>
+      <div>22 sources · <a href="data/SOURCES.md" style="color: var(--color-gray-50);">methodology</a></div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Map Controls — tools, not content -->
+    <div class="sidebar__controls">
+      <h2 class="sidebar__controls-title">Map Controls</h2>
+      <div class="layer-toggles">
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-counties" checked> County production (choropleth)
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-oil" checked> Oil fields
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-gas"> Gas fields
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-storage"> Gas storage fields
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-refineries"> Refineries
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-pipelines-crude"> Pipelines — crude oil
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-pipelines-product"> Pipelines — products
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-pipelines-gas"> Pipelines — natural gas
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-power-plants"> Gas power plants
+        </label>
+      </div>
+      <div class="filter-group" style="margin-top: var(--space-sm); margin-bottom: 0;">
+        <label class="filter-group__label" for="filter-county">County</label>
+        <select id="filter-county">
+          <option value="">All counties</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ACT 1: The Opportunity -->
+    <section class="sidebar__section">
+      <h2 class="sidebar__section-title">The Opportunity</h2>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric__value metric__value--accent">7.2M</div>
+          <div class="metric__label">Barrels produced (2024)</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">155K</div>
+          <div class="metric__label">Wells drilled since 1850s</div>
+        </div>
+      </div>
+
+      <div class="sparkline-container" style="margin-top: var(--space-sm);">
+        <div class="sparkline-container__title">Annual crude oil production, 1940–2024</div>
+        <canvas id="sparkline" height="60"></canvas>
+      </div>
+      <p class="source-citation">Peak: ~100M bbl/yr (early 1940s). Now: 7.2M bbl/yr. Production collapsed — but the resource is still there. Source: EIA, IPRB.</p>
+
+      <h3 class="metric-group__heading">Known reservoirs</h3>
+      <p class="source-citation" style="margin-bottom: var(--space-xs); font-style: normal;">Oil already discovered in existing fields but left behind after primary and secondary recovery. Recoverable with new techniques.</p>
+      <div class="metrics">
+        <div class="metric metric--has-tip" tabindex="0" data-tip="Oil already discovered but left in known reservoirs after primary/secondary recovery. Recoverable with infill drilling. Range spans multiple ISGS/DOE studies (2008–2021). Source: NETL Basin Oriented Strategies (2021); ISGS CO₂-EOR and reservoir research.">
+          <div class="metric__value metric__value--accent">1–4.1B</div>
+          <div class="metric__label">Bypassed mobile oil (bbl) <span class="flag flag--estimate">EST</span></div>
+        </div>
+        <div class="metric metric--has-tip" tabindex="0" data-tip="Recoverable from known reservoirs via CO₂-enhanced oil recovery. IL Basin has 14.1B bbl original oil in place with only ~24% recovered to date. Some NETL figures include Michigan Basin — IL-specific numbers extracted where available. Source: NETL Basin Oriented Strategies (2021); ISGS CO₂-EOR research.">
+          <div class="metric__value metric__value--accent">0.9–1.3B</div>
+          <div class="metric__label">Recoverable via CO₂-EOR (bbl) <span class="flag flag--estimate">EST</span></div>
+        </div>
+      </div>
+      <div class="metrics" style="margin-top: var(--space-sm);">
+        <div class="metric metric--has-tip" tabindex="0" data-tip="Residual Oil Zones (ROZs) contain oil below the main pay zone that was never produced. Developable as greenfield prospects — no prior production history required. 41 prospects across Cypress, Tar Springs, Carper Sandstones and Middle Devonian. P50 estimate. Source: Webb et al. 2024, peer-reviewed (supersedes 2019 Cypress-only study of 144–196 MMbbl).">
+          <div class="metric__value">5B</div>
+          <div class="metric__label">ROZ oil in place — not recoverable (bbl, P50) <span class="flag flag--estimate">EST</span></div>
+        </div>
+      </div>
+      <p class="source-citation">ISGS/DOE (bypassed oil); NETL 2021 (CO₂-EOR); Webb et al. 2024 (ROZ, peer-reviewed — most current assessment). Estimates span multiple studies.</p>
+
+      <h3 class="metric-group__heading">Undiscovered conventional</h3>
+      <p class="source-citation" style="margin-bottom: var(--space-xs); font-style: normal;">Oil and gas in formations not yet found by drilling. Probabilistic estimate of what remains to be discovered.</p>
+      <div class="metrics">
+        <div class="metric metric--has-tip" tabindex="0" data-tip="Oil in formations not yet discovered by drilling. Assessed using probabilistic geology-based methods. No updated assessment has been published since 2007. Source: USGS Fact Sheet 2007-3058.">
+          <div class="metric__value">214M</div>
+          <div class="metric__label">Undiscovered oil (bbl) <span class="flag flag--dated">2007</span></div>
+        </div>
+        <div class="metric metric--has-tip" tabindex="0" data-tip="Natural gas in undiscovered conventional accumulations. Same 2007 assessment — USGS has not scheduled an update for the Illinois Basin. Source: USGS Fact Sheet 2007-3058.">
+          <div class="metric__value">4.65</div>
+          <div class="metric__label">Undiscovered gas (Tcf) <span class="flag flag--dated">2007</span></div>
+        </div>
+      </div>
+      <p class="source-citation">USGS 2007 Assessment (FS 2007-3058). No update scheduled. <span class="flag flag--dated">2007</span> figures measure a different category than EOR estimates above.</p>
+
+      <h3 class="metric-group__heading">Unconventional (price-gated)</h3>
+      <p class="source-citation" style="margin-bottom: var(--space-xs); font-style: normal;">Hydrocarbons trapped in the New Albany Shale source rock itself. Requires horizontal drilling and hydraulic fracturing — not economic at current prices.</p>
+      <div class="metrics">
+        <div class="metric metric--has-tip" tabindex="0" data-tip="New Albany Shale — the IL Basin's source rock. This 3.8 Tcf is a subset of the 4.65 Tcf total basin gas estimate above (not additive). Assessed as the 'New Albany Shale Continuous Gas' assessment unit. Range: 1.3–8.1 Tcf. Source: USGS FS 2007-3058.">
+          <div class="metric__value">3.8 Tcf</div>
+          <div class="metric__label">NAS shale gas (mean) <span class="flag flag--dated">2007</span></div>
+        </div>
+        <div class="metric metric--has-tip" tabindex="0" data-tip="Shale oil technically recoverable from the New Albany Shale. Different methodology than USGS gas estimate — EIA uses more aggressive assumptions. Source: EIA Shale Gas/Oil Plays Review (2011).">
+          <div class="metric__value">189M</div>
+          <div class="metric__label">NAS shale oil (bbl) <span class="flag flag--dated">2011</span></div>
+        </div>
+      </div>
+      <p class="source-citation">Gas: USGS 2007. Oil: EIA 2011 (different methodology, more aggressive assumptions). The 3.8 Tcf gas is a subset of the 4.65 Tcf undiscovered gas above — not additive.</p>
+      <details class="collapsible">
+        <summary>Why price-gated?</summary>
+        <div class="collapsible__content">
+          <p class="policy-item__summary">The New Albany Shale has the lowest gas content of any major US shale (40–80 cf/ton) and clay-rich mineralogy that requires expensive nitrogen-based frac treatments. Needs sustained gas &gt;$5/MMBtu or oil &gt;$70/bbl to be economic. Henry Hub has been below $3 for most of 2023–2025.</p>
+          <p class="policy-item__summary">Woolsey Energy received the first-ever Illinois HVHF permit (White County, 2017), then immediately withdrew — citing regulatory burden and low prices. Zero HVHF wells have been drilled in Illinois.</p>
+          <p class="policy-item__source">Breakeven thresholds are estimates — no rigorous published study exists for the NAS specifically. <span class="flag flag--estimate">EST</span></p>
+          <p class="policy-item__source">Sources: USGS FS 2007-3058 (gas); EIA Shale Plays Review 2011 (oil); Hart Energy (economics); WTTW/NPR Illinois (Woolsey).</p>
+        </div>
+      </details>
+
+      <div id="downstream-content"></div>
+    </section>
+
+    <!-- ACT 2: The Obstacles -->
+    <section class="sidebar__section">
+      <h2 class="sidebar__section-title">The Obstacles</h2>
+      <p class="source-citation" style="margin-bottom: var(--space-sm); font-style: normal;">The resource is there. So why isn't Illinois producing more? A combination of legacy liabilities, missing infrastructure, and regulatory friction.</p>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric__value metric__value--warning">4,050</div>
+          <div class="metric__label">Orphan wells</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value metric__value--warning">$1B+</div>
+          <div class="metric__label">Est. cleanup liability <span class="flag flag--estimate">EST</span></div>
+        </div>
+      </div>
+      <p class="source-citation">Sources: IDNR, NPR Illinois (Feb 2026)</p>
+      <div id="obstacles-list"></div>
+    </section>
+
+    <!-- ACT 3: What Illinois Gets Right -->
+    <section class="sidebar__section">
+      <h2 class="sidebar__section-title">What Illinois Gets Right</h2>
+      <div id="strengths-list"></div>
+    </section>
+
+    <p class="source-citation" style="padding-bottom: var(--space-lg);">Sources: IPRB (2024), IDNR, NPR Illinois, ISGS, USGS, EIA, NETL, FAI</p>
+
+  </aside>
+
+  <!-- Map -->
+  <div class="main">
+    <div id="map"></div>
+    <div class="loading-overlay" id="loading">Loading data...</div>
+
+    <!-- Legend -->
+    <div class="map-legend" id="map-legend">
+      <div class="map-legend__title">County Production (2024)</div>
+      <div id="legend-items"></div>
+      <div style="margin-top: 8px; border-top: var(--border-hairline); padding-top: 6px;">
+        <div class="map-legend__title" style="border: none; padding: 0; margin: 4px 0;">Field Types</div>
+        <div class="map-legend__item">
+          <span class="map-legend__swatch" style="background-color: var(--color-blue); opacity: 0.5;"></span> Oil
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__swatch" style="background-color: var(--color-red); opacity: 0.5;"></span> Gas
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__swatch" style="background-color: var(--color-yellow); opacity: 0.5;"></span> Gas Storage
+        </div>
+      </div>
+      <div style="margin-top: 8px; border-top: var(--border-hairline); padding-top: 6px;">
+        <div class="map-legend__title" style="border: none; padding: 0; margin: 4px 0;">Infrastructure</div>
+        <div class="map-legend__item">
+          <span class="map-legend__circle-swatch" style="background-color: var(--color-ink); border: 2px solid var(--color-paper);"></span> Refineries
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__line-swatch" style="background-color: var(--color-blue);"></span> Pipelines (crude)
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__line-swatch map-legend__line-swatch--dashed" style="background-color: var(--color-gray-70);"></span> Pipelines (product)
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__line-swatch map-legend__line-swatch--dotted" style="background-color: var(--color-red);"></span> Pipelines (gas)
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__circle-swatch" style="background-color: var(--color-green);"></span> Gas power plants
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Card -->
+    <div class="detail-card" id="detail-card">
+      <div class="detail-card__header">
+        <button class="detail-card__close" id="card-close" aria-label="Close">&times;</button>
+        <h2 class="detail-card__name" id="card-name"></h2>
+        <div class="detail-card__type" id="card-type"></div>
+      </div>
+      <div class="detail-card__body" id="card-body"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-bar">
+      <span>Sources: ISGS, IPRB, EIA, IDNR, USGS, NETL, FAI, HIFLD, Census Bureau · See <a href="data/SOURCES.md">SOURCES.md</a> for methodology</span>
+      <span>Last updated: March 2026</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/data-loader.js"></script>
+<script src="js/map.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/card.js"></script>
+<script src="js/mobile.js"></script>
+
+</body>
+</html>
