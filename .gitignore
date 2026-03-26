@@ -4,10 +4,6 @@ data/raw/
 # Large intermediate GeoJSON (regenerate with data/scripts/fetch_wells.py)
 data/geojson/il_wells.geojson
 
-# Large well PMTiles (regenerate with data/scripts/build_well_tiles.py)
-data/tiles/il_wells.pmtiles
-data/tiles/il_wells_overview.pmtiles
-
 # Claude Code local settings
 .claude/
 
