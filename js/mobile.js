@@ -254,7 +254,7 @@ var MobileLayout = (function () {
     };
 
     // --- Wrap all show* methods ---
-    var methods = ['showCounty', 'showField', 'showRefinery', 'showPipeline', 'showPowerPlant'];
+    var methods = ['showCounty', 'showField', 'showRefinery', 'showPipeline', 'showPowerPlant', 'showWell'];
     methods.forEach(function (method) {
       var orig = Card[method];
       Card[method] = function () {

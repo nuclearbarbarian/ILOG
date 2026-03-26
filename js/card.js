@@ -367,6 +367,69 @@ var Card = (function () {
     show();
   }
 
+  /* --- Well category labels and colors (match map.js WELL_COLORS) --- */
+  var WELL_CAT_LABELS = {
+    producing: 'Producing',
+    ta: 'Temp. Abandoned',
+    injection: 'Injection / Service',
+    plugged: 'Plugged',
+    other: 'Other'
+  };
+  var WELL_CAT_COLORS = {
+    producing: '#2d7d46',
+    ta: '#c49a2a',
+    injection: '#4a7fb5',
+    plugged: '#999999',
+    other: '#cccccc'
+  };
+
+  /* --- Show well detail --- */
+  function showWell(props) {
+    // props use shortened tile names: api, op, st, yr, dep, loc, cat
+    var category = props.cat || 'other';
+    var label = WELL_CAT_LABELS[category] || category;
+
+    nameEl.textContent = props.api || 'Well';
+    typeEl.textContent = label.toUpperCase() + ' WELL';
+
+    bodyEl.textContent = '';
+
+    var table = document.createElement('table');
+    table.className = 'data-table';
+    var caption = document.createElement('caption');
+    caption.textContent = 'Well Data';
+    table.appendChild(caption);
+
+    table.appendChild(tableRow('Attribute', 'Value', { header: true }).tr);
+
+    // Status — colored by category
+    if (props.st) {
+      table.appendChild(tableRow('Status', props.st,
+        { color: WELL_CAT_COLORS[category] }).tr);
+    }
+
+    if (props.op) table.appendChild(tableRow('Operator', props.op).tr);
+    if (props.yr) table.appendChild(tableRow('Completed', String(props.yr)).tr);
+    if (props.dep) table.appendChild(tableRow('Total Depth', DataLoader.formatNumber(props.dep) + ' ft').tr);
+    if (props.loc) table.appendChild(tableRow('Location', props.loc).tr);
+
+    bodyEl.appendChild(table);
+
+    // Context note for temporarily abandoned wells
+    if (category === 'ta') {
+      bodyEl.appendChild(contextNote(
+        'Temporarily abandoned wells are not plugged and may lack a responsible operator. ' +
+        'Illinois has ~4,050 orphan wells with an estimated cleanup liability exceeding $1 billion.',
+        { color: 'var(--color-red)', margin: 'var(--space-sm)' }));
+    }
+
+    bodyEl.appendChild(el('p', 'source-citation',
+      'Source: Illinois State Geological Survey, ILOIL Wells Database. Well status as reported to IDNR.'));
+
+    renderRegulatoryContext(bodyEl);
+    show();
+  }
+
   return {
     init: init,
     showCounty: showCounty,
@@ -374,6 +437,7 @@ var Card = (function () {
     showRefinery: showRefinery,
     showPipeline: showPipeline,
     showPowerPlant: showPowerPlant,
+    showWell: showWell,
     hide: hide
   };
 })();

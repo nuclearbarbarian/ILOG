@@ -71,9 +71,52 @@ def build_gas_pipelines():
     print(f"  → {out.name}: {size_kb:.0f} KB")
 
 
+def build_wells():
+    """Oil & gas wells — 207K points → PMTiles with aggressive thinning."""
+    src = GEOJSON_DIR / "il_wells.geojson"
+    out = TILES_DIR / "il_wells.pmtiles"
+
+    print(f"Reading {src.name} ...")
+    gdf = gpd.read_file(src)
+    print(f"  {len(gdf)} features, columns: {list(gdf.columns)}")
+
+    # Keep only properties needed for map display and card
+    keep_cols = [
+        "api", "operator", "status", "status_text", "category",
+        "depth_ft", "comp_year", "permit_year", "location",
+        "formation", "farm", "geometry"
+    ]
+    gdf = gdf[[c for c in keep_cols if c in gdf.columns]]
+
+    print(f"Writing {out.name} ...")
+    freestile(
+        gdf,
+        out,
+        layer_name="wells",
+        tile_format="mvt",
+        min_zoom=6,
+        max_zoom=14,
+        simplification=False,    # points don't simplify
+        generate_ids=True,
+    )
+
+    size_mb = out.stat().st_size / (1024 * 1024)
+    print(f"  → {out.name}: {size_mb:.1f} MB")
+
+
 if __name__ == "__main__":
     print("=== Generating PMTiles ===\n")
-    build_fields()
-    print()
-    build_gas_pipelines()
-    print("\nDone.")
+
+    target = sys.argv[1] if len(sys.argv) > 1 else "all"
+
+    if target in ("all", "fields"):
+        build_fields()
+        print()
+    if target in ("all", "pipelines"):
+        build_gas_pipelines()
+        print()
+    if target in ("all", "wells"):
+        build_wells()
+        print()
+
+    print("Done.")

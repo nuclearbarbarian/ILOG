@@ -30,7 +30,18 @@ var MapView = (function () {
     pipelinesCrude: 'pipelines-crude',
     pipelinesProduct: 'pipelines-product',
     pipelinesGas: 'pipelines-gas',
-    powerPlants: 'power-plants'
+    powerPlants: 'power-plants',
+    wellsOverview: 'wells-overview',
+    wellsDetail: 'wells-detail'
+  };
+
+  /* Well category → color mapping */
+  var WELL_COLORS = {
+    producing: '#2d7d46',   // green
+    ta:        '#c49a2a',   // yellow/warning
+    injection: '#4a7fb5',   // blue
+    plugged:   '#999999',   // gray
+    other:     '#cccccc'    // light gray
   };
 
   function init(data) {
@@ -92,6 +103,7 @@ var MapView = (function () {
 
       addCountyLayers(data);
       addFieldLayers(data);
+      addWellLayers();
 
       // Infrastructure may have arrived before map loaded (race condition).
       // Use pending data if available, otherwise try core data (which won't
@@ -348,6 +360,79 @@ var MapView = (function () {
     });
   }
 
+  /* --- Well layers (two PMTiles sources: overview + detail) --- */
+
+  function addWellLayers() {
+    // Color expression shared by both layers
+    var colorExpr = [
+      'match', ['get', 'cat'],
+      'producing', WELL_COLORS.producing,
+      'ta',        WELL_COLORS.ta,
+      'injection', WELL_COLORS.injection,
+      'plugged',   WELL_COLORS.plugged,
+      'other',     WELL_COLORS.other,
+      WELL_COLORS.other // fallback
+    ];
+
+    // Overview source: zoom 8-11, category only (6.6 MB)
+    map.addSource('wells-overview', {
+      type: 'vector',
+      url: 'pmtiles://data/tiles/il_wells_overview.pmtiles'
+    });
+    map.addLayer({
+      id: LAYER_IDS.wellsOverview,
+      source: 'wells-overview',
+      'source-layer': 'wells',
+      type: 'circle',
+      minzoom: 8,
+      maxzoom: 12,  // hand off to detail at zoom 12
+      layout: { visibility: 'none' },  // default OFF
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 11, 3],
+        'circle-color': colorExpr,
+        'circle-opacity': [
+          'match', ['get', 'cat'],
+          'producing', 0.7,
+          'ta', 0.7,
+          'injection', 0.4,
+          'plugged', 0.15,
+          'other', 0.15,
+          0.3
+        ]
+      }
+    });
+
+    // Detail source: zoom 12-14, full properties (28.7 MB)
+    map.addSource('wells-detail', {
+      type: 'vector',
+      url: 'pmtiles://data/tiles/il_wells.pmtiles'
+    });
+    map.addLayer({
+      id: LAYER_IDS.wellsDetail,
+      source: 'wells-detail',
+      'source-layer': 'wells',
+      type: 'circle',
+      minzoom: 12,
+      layout: { visibility: 'none' },  // default OFF
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 14, 5],
+        'circle-color': colorExpr,
+        'circle-opacity': [
+          'match', ['get', 'cat'],
+          'producing', 0.8,
+          'ta', 0.8,
+          'injection', 0.5,
+          'plugged', 0.25,
+          'other', 0.2,
+          0.4
+        ],
+        'circle-stroke-color': '#000000',
+        'circle-stroke-width': 0.5,
+        'circle-stroke-opacity': 0.3
+      }
+    });
+  }
+
   /* --- Interactions (click + hover for all layers) --- */
 
   function bindInteractions() {
@@ -417,6 +502,19 @@ var MapView = (function () {
     map.on('click', LAYER_IDS.powerPlants, function (e) {
       if (e.features && e.features.length) {
         Card.showPowerPlant(parseProps(e.features[0].properties));
+      }
+    });
+
+    // Well interactions (detail layer only — overview has no card-worthy properties)
+    bindHover(LAYER_IDS.wellsDetail, function (props) {
+      var name = props.op || 'Unknown operator';
+      var status = props.st || props.cat || '';
+      return '<div class="popup__title">' + name + '</div>' +
+        '<div class="popup__stat">' + status + '</div>';
+    });
+    map.on('click', LAYER_IDS.wellsDetail, function (e) {
+      if (e.features && e.features.length) {
+        Card.showWell(parseProps(e.features[0].properties));
       }
     });
   }
@@ -490,6 +588,16 @@ var MapView = (function () {
     bindToggle('layer-pipelines-product', [LAYER_IDS.pipelinesProduct]);
     bindToggle('layer-pipelines-gas', [LAYER_IDS.pipelinesGas]);
     bindToggle('layer-power-plants', [LAYER_IDS.powerPlants]);
+    bindToggle('layer-wells', [LAYER_IDS.wellsOverview, LAYER_IDS.wellsDetail]);
+
+    // Show/hide wells legend section with the toggle
+    var wellsCheckbox = document.getElementById('layer-wells');
+    if (wellsCheckbox) {
+      wellsCheckbox.addEventListener('change', function () {
+        var legend = document.getElementById('wells-legend');
+        if (legend) legend.style.display = this.checked ? 'block' : 'none';
+      });
+    }
   }
 
   function bindToggle(checkboxId, layerIds) {

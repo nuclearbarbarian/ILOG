@@ -69,6 +69,9 @@
         <label class="layer-toggle">
           <input type="checkbox" id="layer-power-plants"> Gas power plants
         </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-wells"> Wells (207K, zoom 8+)
+        </label>
       </div>
       <div class="filter-group" style="margin-top: var(--space-sm); margin-bottom: 0;">
         <label class="filter-group__label" for="filter-county">County</label>
@@ -224,6 +227,24 @@
         </div>
         <div class="map-legend__item">
           <span class="map-legend__circle-swatch" style="background-color: var(--color-green);"></span> Gas power plants
+        </div>
+      </div>
+      <div id="wells-legend" style="margin-top: 8px; border-top: var(--border-hairline); padding-top: 6px; display: none;">
+        <div class="map-legend__title" style="border: none; padding: 0; margin: 4px 0;">Well Status</div>
+        <div class="map-legend__item">
+          <span class="map-legend__circle-swatch" style="background-color: #2d7d46;"></span> Producing
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__circle-swatch" style="background-color: #c49a2a;"></span> Temp. abandoned
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__circle-swatch" style="background-color: #4a7fb5;"></span> Injection/service
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__circle-swatch" style="background-color: #999999;"></span> Plugged
+        </div>
+        <div class="map-legend__item">
+          <span class="map-legend__circle-swatch" style="background-color: #cccccc;"></span> Other
         </div>
       </div>
     </div>
