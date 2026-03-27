@@ -316,10 +316,10 @@ body {
 .metric--has-tip::after {
   content: attr(data-tip);
   position: absolute;
-  left: 0;
+  right: 0;
   top: 100%;
   z-index: 900;
-  width: 240px;
+  max-width: 240px;
   padding: var(--space-sm);
   background-color: var(--color-ink);
   color: var(--color-paper);
