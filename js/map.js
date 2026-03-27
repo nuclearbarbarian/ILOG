@@ -242,7 +242,7 @@ var MapView = (function () {
       'source-layer': 'fields',
       type: 'fill',
       filter: ['==', ['get', 'field_type'], 'GAS'],
-      layout: { visibility: 'none' },
+      layout: { visibility: 'visible' },
       paint: { 'fill-color': C.RED, 'fill-opacity': 0.3 }
     });
     map.addLayer({
@@ -251,7 +251,7 @@ var MapView = (function () {
       'source-layer': 'fields',
       type: 'line',
       filter: ['==', ['get', 'field_type'], 'GAS'],
-      layout: { visibility: 'none' },
+      layout: { visibility: 'visible' },
       paint: { 'line-color': C.RED, 'line-width': 0.5, 'line-opacity': 0.5 }
     });
 
@@ -415,7 +415,7 @@ var MapView = (function () {
       type: 'circle',
       minzoom: 8,
       maxzoom: 12,  // hand off to detail at zoom 12
-      layout: { visibility: 'none', 'circle-sort-key': sortExpr },  // default OFF
+      layout: { visibility: 'visible', 'circle-sort-key': sortExpr },
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 11, 3],
         'circle-color': colorExpr,
@@ -442,7 +442,7 @@ var MapView = (function () {
       'source-layer': 'wells',
       type: 'circle',
       minzoom: 12,
-      layout: { visibility: 'none', 'circle-sort-key': sortExpr },  // default OFF
+      layout: { visibility: 'visible', 'circle-sort-key': sortExpr },
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 14, 5],
         'circle-color': colorExpr,
