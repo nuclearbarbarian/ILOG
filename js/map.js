@@ -392,6 +392,17 @@ var MapView = (function () {
       WELL_COLORS.other // fallback
     ];
 
+    // Sort key: higher-priority statuses render on top
+    var sortExpr = [
+      'match', ['get', 'cat'],
+      'producing', 5,
+      'ta', 4,
+      'injection', 3,
+      'plugged', 2,
+      'other', 1,
+      0
+    ];
+
     // Overview source: zoom 8-11, category only (6.6 MB)
     map.addSource('wells-overview', {
       type: 'vector',
@@ -404,7 +415,7 @@ var MapView = (function () {
       type: 'circle',
       minzoom: 8,
       maxzoom: 12,  // hand off to detail at zoom 12
-      layout: { visibility: 'none' },  // default OFF
+      layout: { visibility: 'none', 'circle-sort-key': sortExpr },  // default OFF
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 11, 3],
         'circle-color': colorExpr,
@@ -431,7 +442,7 @@ var MapView = (function () {
       'source-layer': 'wells',
       type: 'circle',
       minzoom: 12,
-      layout: { visibility: 'none' },  // default OFF
+      layout: { visibility: 'none', 'circle-sort-key': sortExpr },  // default OFF
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 3, 14, 5],
         'circle-color': colorExpr,
@@ -536,7 +547,18 @@ var MapView = (function () {
     });
     map.on('click', LAYER_IDS.wellsDetail, function (e) {
       if (e.features && e.features.length) {
-        Card.showWell(parseProps(e.features[0].properties));
+        var allAtPoint = map.queryRenderedFeatures(e.point, { layers: [LAYER_IDS.wellsDetail] });
+        var top = parseProps(e.features[0].properties);
+        top._stackCount = allAtPoint.length;
+        if (allAtPoint.length > 1) {
+          var breakdown = {};
+          allAtPoint.forEach(function (f) {
+            var c = f.properties.cat || 'other';
+            breakdown[c] = (breakdown[c] || 0) + 1;
+          });
+          top._stackBreakdown = breakdown;
+        }
+        Card.showWell(top);
       }
     });
   }

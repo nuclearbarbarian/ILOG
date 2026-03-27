@@ -539,6 +539,21 @@ var Card = (function () {
 
     bodyEl.appendChild(table);
 
+    // Stacked well indicator
+    if (props._stackCount > 1) {
+      var note = props._stackCount + ' wells at this location: ';
+      var parts = [];
+      var stackLabels = { producing: 'producing', ta: 'temp. abandoned', injection: 'injection', plugged: 'plugged', other: 'other' };
+      var stackOrder = ['producing', 'ta', 'injection', 'plugged', 'other'];
+      stackOrder.forEach(function (cat) {
+        if (props._stackBreakdown && props._stackBreakdown[cat]) {
+          parts.push(props._stackBreakdown[cat] + ' ' + stackLabels[cat]);
+        }
+      });
+      note += parts.join(', ');
+      bodyEl.appendChild(contextNote(note, { margin: 'var(--space-sm)' }));
+    }
+
     // Context note for temporarily abandoned wells
     if (category === 'ta') {
       bodyEl.appendChild(contextNote(
