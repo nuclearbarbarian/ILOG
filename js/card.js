@@ -48,6 +48,33 @@ var Card = (function () {
     return p;
   }
 
+  /* --- Helper: render facility photo (graceful no-op when absent) --- */
+  function renderPhoto(container, props) {
+    if (!props.photo) return;
+    var figure = document.createElement('figure');
+    figure.className = 'card-photo';
+    var img = document.createElement('img');
+    img.src = props.photo;
+    img.alt = props.name || 'Facility photo';
+    img.className = 'card-photo__img';
+    img.onerror = function () { figure.remove(); };
+    figure.appendChild(img);
+    if (props.photo_credit) {
+      var cap = document.createElement('figcaption');
+      cap.className = 'card-photo__credit';
+      cap.textContent = props.photo_credit;
+      figure.appendChild(cap);
+    }
+    container.appendChild(figure);
+  }
+
+  /* --- Helper: append coordinates row if available --- */
+  function appendCoordsRow(table, props) {
+    if (props._lat !== undefined && props._lng !== undefined) {
+      table.appendChild(tableRow('Coordinates', props._lat.toFixed(4) + ', ' + props._lng.toFixed(4)).tr);
+    }
+  }
+
   /* --- Helper: create a table row (th or td) --- */
   function tableRow(label, value, opts) {
     opts = opts || {};
@@ -127,6 +154,37 @@ var Card = (function () {
 
     bodyEl.appendChild(table);
 
+    // Well inventory (from pre-aggregated counts)
+    var wc = DataLoader.state.wellCounts && DataLoader.state.wellCounts[props.name];
+    if (wc && wc.total > 0) {
+      var wellTable = document.createElement('table');
+      wellTable.className = 'data-table';
+      var wellCaption = document.createElement('caption');
+      wellCaption.textContent = 'Well Inventory';
+      wellTable.appendChild(wellCaption);
+
+      wellTable.appendChild(tableRow('Category', 'Count', { header: true }).tr);
+      wellTable.appendChild(tableRow('Total Wells', DataLoader.formatNumber(wc.total)).tr);
+      if (wc.producing) wellTable.appendChild(tableRow('Producing', DataLoader.formatNumber(wc.producing), { color: WELL_CAT_COLORS.producing }).tr);
+      if (wc.ta) wellTable.appendChild(tableRow('Temp. Abandoned', DataLoader.formatNumber(wc.ta), { color: WELL_CAT_COLORS.ta }).tr);
+      if (wc.injection) wellTable.appendChild(tableRow('Injection / Service', DataLoader.formatNumber(wc.injection), { color: WELL_CAT_COLORS.injection }).tr);
+      if (wc.plugged) wellTable.appendChild(tableRow('Plugged', DataLoader.formatNumber(wc.plugged), { color: WELL_CAT_COLORS.plugged }).tr);
+      if (wc.other) wellTable.appendChild(tableRow('Other', DataLoader.formatNumber(wc.other)).tr);
+
+      bodyEl.appendChild(wellTable);
+
+      // Context: orphan risk ratio
+      if (wc.ta > 0) {
+        var taPct = Math.round((wc.ta / wc.total) * 100);
+        bodyEl.appendChild(contextNote(
+          wc.ta + ' wells (' + taPct + '%) are temporarily abandoned — potential orphan well liability if operators default on plugging obligations.',
+          { color: 'var(--color-red)', margin: 'var(--space-sm)' }));
+      }
+
+      bodyEl.appendChild(el('p', 'source-citation',
+        'Source: ISGS ILOIL Wells Database. Status as reported to IDNR.'));
+    }
+
     // Note
     if (props.note) {
       bodyEl.appendChild(contextNote(props.note, { italic: false }));
@@ -186,9 +244,27 @@ var Card = (function () {
   }
 
   /* --- Shared regulatory context block --- */
+  /* --- Helper: table cell with hover tooltip --- */
+  function regCell(value, tooltip, opts) {
+    opts = opts || {};
+    var td = document.createElement('td');
+    td.className = 'numeric';
+    if (opts.color) td.style.color = opts.color;
+
+    var span = document.createElement('span');
+    span.className = 'reg-tip';
+    span.setAttribute('data-tip', tooltip);
+    span.textContent = value;
+    td.appendChild(span);
+    return td;
+  }
+
   function renderRegulatoryContext(container) {
     var reg = DataLoader.state.regulatory;
     if (!reg) return;
+
+    var tx = reg.texas_benchmark || {};
+    var tips = reg.tooltips || {};
 
     var wrapper = document.createElement('div');
     wrapper.style.marginTop = 'var(--space-lg)';
@@ -206,28 +282,71 @@ var Card = (function () {
     caption.textContent = 'Regulatory Context';
     table.appendChild(caption);
 
-    table.appendChild(tableRow('Factor', 'Status', { header: true }).tr);
+    // Header row (3 columns)
+    var headerRow = document.createElement('tr');
+    var headers = ['Factor', 'Illinois', 'Texas'];
+    headers.forEach(function (h) {
+      var th = document.createElement('th');
+      th.textContent = h;
+      if (h !== 'Factor') th.style.textAlign = 'right';
+      headerRow.appendChild(th);
+    });
+    table.appendChild(headerRow);
 
-    // Permitting rows
-    table.appendChild(tableRow('Drill/Convert Permit Fee',
-      '$' + reg.permitting.permit_fee_drill_or_convert.post_2025).tr);
-    table.appendChild(tableRow('Surety Bond (per well)',
-      '$' + DataLoader.formatNumber(reg.permitting.surety_bond.post_2025_sb2463)).tr);
-    table.appendChild(tableRow('Est. Plugging Cost',
-      '~$' + DataLoader.formatNumber(100000), { color: 'var(--color-red)' }).tr);
-    table.appendChild(tableRow('Bond/Cost Gap',
-      '90%', { color: 'var(--color-red)' }).tr);
+    // Data rows: [label, ilValue, ilTip, txValue, txTip, ilOpts]
+    var rows = [
+      ['Drill/Convert Permit Fee',
+        '$' + reg.permitting.permit_fee_drill_or_convert.post_2025,
+        (tips.permit_fee && tips.permit_fee.il) || '',
+        tx.permit_fee ? tx.permit_fee.value : '—',
+        (tips.permit_fee && tips.permit_fee.tx) || '',
+        {}],
+      ['Surety Bond (per well)',
+        '$' + DataLoader.formatNumber(reg.permitting.surety_bond.post_2025_sb2463),
+        (tips.surety_bond && tips.surety_bond.il) || '',
+        tx.surety_bond ? tx.surety_bond.value : '—',
+        (tips.surety_bond && tips.surety_bond.tx) || '',
+        {}],
+      ['Est. Plugging Cost',
+        '~$' + DataLoader.formatNumber(100000),
+        (tips.plugging_cost && tips.plugging_cost.il) || '',
+        tx.plugging_cost ? tx.plugging_cost.value : '—',
+        (tips.plugging_cost && tips.plugging_cost.tx) || '',
+        { color: 'var(--color-red)' }],
+      ['Bond/Cost Gap',
+        '90%',
+        (tips.bond_cost_gap && tips.bond_cost_gap.il) || '',
+        tx.bond_cost_gap ? tx.bond_cost_gap.value : '—',
+        (tips.bond_cost_gap && tips.bond_cost_gap.tx) || '',
+        { color: 'var(--color-red)' }],
+      ['Orphan Wells (statewide)',
+        DataLoader.formatNumber(reg.well_statistics.orphan_wells),
+        (tips.orphan_wells && tips.orphan_wells.il) || '',
+        tx.orphan_wells ? tx.orphan_wells.value : '—',
+        (tips.orphan_wells && tips.orphan_wells.tx) || '',
+        {}],
+      ['HVHF Permits Issued',
+        '0',
+        (tips.hvhf && tips.hvhf.il) || '',
+        tx.hvhf ? tx.hvhf.value : '—',
+        (tips.hvhf && tips.hvhf.tx) || '',
+        { color: 'var(--color-red)' }]
+    ];
 
-    // Well stats
-    table.appendChild(tableRow('Orphan Wells (statewide)',
-      DataLoader.formatNumber(reg.well_statistics.orphan_wells)).tr);
-    table.appendChild(tableRow('HVHF Permits Issued',
-      '0', { color: 'var(--color-red)' }).tr);
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      var labelTd = document.createElement('td');
+      labelTd.textContent = r[0];
+      tr.appendChild(labelTd);
+      tr.appendChild(regCell(r[1], r[2], r[5]));
+      tr.appendChild(regCell(r[3], r[4], { alignRight: true }));
+      table.appendChild(tr);
+    });
 
     wrapper.appendChild(table);
 
     wrapper.appendChild(el('p', 'source-citation',
-      'Sources: IDNR (permits, bonds); NPR Illinois/Northwestern (plugging costs, orphan wells); IDNR (HVHF). Bond increased to $10K/well via SB 2463 (2025).'));
+      'Sources: IDNR (permits, bonds); NPR Illinois/Northwestern (plugging costs, orphan wells); IDNR (HVHF); RRC (TX permits, bonds, plugging costs, orphan wells, HVHF); TX NRC §91.1042 (bonding). IL bond increased to $10K/well via SB 2463 (2025).'));
 
     container.appendChild(wrapper);
   }
@@ -238,6 +357,7 @@ var Card = (function () {
     typeEl.textContent = 'REFINERY · ' + props.operator;
 
     bodyEl.textContent = '';
+    renderPhoto(bodyEl, props);
 
     var table = document.createElement('table');
     table.className = 'data-table';
@@ -255,6 +375,8 @@ var Card = (function () {
       prodRow.valueCell.textContent = props.products.join(', ');
       table.appendChild(prodRow.tr);
     }
+
+    appendCoordsRow(table, props);
 
     bodyEl.appendChild(table);
 
@@ -275,7 +397,6 @@ var Card = (function () {
     bodyEl.appendChild(el('p', 'source-citation',
       'Source: EIA Refinery Capacity Report (Jan 2025). Coordinates from EPA Facility Registry, cross-checked against satellite imagery.'));
 
-    renderRegulatoryContext(bodyEl);
     show();
   }
 
@@ -324,6 +445,7 @@ var Card = (function () {
     }
 
     bodyEl.textContent = '';
+    renderPhoto(bodyEl, props);
 
     var table = document.createElement('table');
     table.className = 'data-table';
@@ -338,8 +460,10 @@ var Card = (function () {
       table.appendChild(tableRow('Total Capacity', DataLoader.formatMW(props.total_mw)).tr);
     }
     table.appendChild(tableRow('Primary Fuel', props.fuel_primary || 'Natural Gas').tr);
+    if (props.market) table.appendChild(tableRow('Power Market', props.market).tr);
     if (props.county) table.appendChild(tableRow('County', props.county).tr);
     if (props.city) table.appendChild(tableRow('City', props.city).tr);
+    appendCoordsRow(table, props);
 
     bodyEl.appendChild(table);
 

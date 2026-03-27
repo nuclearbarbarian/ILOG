@@ -1,10 +1,10 @@
 # Data Sources & Vetting Framework
 
-_Last updated: 2026-03-25_
+_Last updated: 2026-03-26_
 
 ## Source Hierarchy
 
-1. **Primary government/regulatory data** (preferred) — EIA, USGS, IDNR, Census, IEPA
+1. **Primary government/regulatory data** (preferred) — EIA, USGS, IDNR, Census, IEPA, RRC (Texas)
 2. **Peer-reviewed research** — ISGS publications, DOE/NETL reports
 3. **News reporting** (flag as secondary; note publication and date)
 4. **Advocacy/industry sources** (flag affiliation; treat as potentially partial) — FAI, IOGA, IPRB
@@ -213,3 +213,24 @@ Chicago author-date. Every data file includes:
 - **Access date**: 2026-03-25
 - **Notes**: Referenced for New Albany Shale breakeven economics. NAS has lowest gas content of any major US shale (40–80 cf/ton) and clay-rich mineralogy requiring nitrogen-based frac treatments. Breakeven thresholds estimated at >$5/MMBtu gas or >$70/bbl oil.
 - **Known gaps**: No rigorous published breakeven study exists for NAS specifically. Thresholds are estimates from industry commentary. [ESTIMATE]
+
+### 23. RRC Oil & Gas Fees & Surcharges (Texas)
+- **Type**: Primary state government (Railroad Commission of Texas)
+- **Confidence**: High
+- **URL**: https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/oil-gas-fees-surcharges/
+- **Access date**: 2026-03-26
+- **Notes**: W-1 drilling permit fees scaled by well depth ($200–$500 base, with 150% surcharge under Statewide Rule 3.78 yielding $500–$750 effective). Used as Texas benchmark for IL permit fee comparison.
+
+### 24. Texas Natural Resources Code §91.1042 — Financial Assurance (Blanket Bond)
+- **Type**: Primary state government (Texas Legislature)
+- **Confidence**: High
+- **URL**: https://texas.public.law/statutes/tex._nat._resources_code_section_91.1042
+- **Access date**: 2026-03-26
+- **Notes**: Blanket bond tiers: $25,000 (≤10 wells), $50,000 (11–99 wells), $250,000 (100+ wells). Individual bond alternative at $2/ft well depth (§91.1041). Used as Texas benchmark for IL surety bond comparison.
+
+### 25. RRC Oilfield Cleanup Program Annual Report 2024
+- **Type**: Primary state government (Railroad Commission of Texas)
+- **Confidence**: High
+- **URL**: https://www.rrc.texas.gov/media/iadli5ig/2024-oilfield-cleanup-program-annual-report-final.pdf
+- **Access date**: 2026-03-26
+- **Notes**: 1,012 state-managed wells plugged in FY2024, $34M total (~$34K/well average). 8,347 orphan wells reported August 2024. [ESTIMATE] — state-managed plugging cost excludes surface reclamation; deep or complex wells can far exceed average. Used as Texas benchmark for IL plugging cost and orphan well comparisons.

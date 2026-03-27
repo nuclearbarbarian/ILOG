@@ -165,6 +165,24 @@ var MapView = (function () {
         'line-opacity': 0.6
       }
     });
+
+    // State outline — always visible, independent of county toggle
+    fetch('data/geojson/il_state_outline.geojson')
+      .then(function (r) { return r.json(); })
+      .then(function (stateGeoJSON) {
+        map.addSource('state-outline', { type: 'geojson', data: stateGeoJSON });
+        map.addLayer({
+          id: 'state-outline',
+          source: 'state-outline',
+          type: 'line',
+          paint: {
+            'line-color': C.INK,
+            'line-width': 2.5,
+            'line-opacity': 1
+          }
+        });
+      })
+      .catch(function () { /* state outline is non-critical */ });
   }
 
   function buildCountyColorExpr(countyGeoJSON) {
@@ -445,7 +463,11 @@ var MapView = (function () {
       if (props.note) html += '<div class="popup__stat" style="color: var(--color-warm-gray);">' + props.note + '</div>';
       return html;
     });
+    // Point layers that take click priority over county fill
+    var pointLayers = [LAYER_IDS.wellsDetail, LAYER_IDS.refineries, LAYER_IDS.powerPlants];
     map.on('click', LAYER_IDS.countyFill, function (e) {
+      var hits = map.queryRenderedFeatures(e.point, { layers: pointLayers });
+      if (hits.length > 0) return;
       if (e.features && e.features.length) {
         Card.showCounty(parseProps(e.features[0].properties));
       }
@@ -473,7 +495,7 @@ var MapView = (function () {
     });
     map.on('click', LAYER_IDS.refineries, function (e) {
       if (e.features && e.features.length) {
-        Card.showRefinery(parseProps(e.features[0].properties));
+        Card.showRefinery(propsWithCoords(e.features[0]));
       }
     });
 
@@ -501,7 +523,7 @@ var MapView = (function () {
     });
     map.on('click', LAYER_IDS.powerPlants, function (e) {
       if (e.features && e.features.length) {
-        Card.showPowerPlant(parseProps(e.features[0].properties));
+        Card.showPowerPlant(propsWithCoords(e.features[0]));
       }
     });
 
@@ -550,6 +572,15 @@ var MapView = (function () {
       }
     }
     return out;
+  }
+
+  /* Extract props + coordinates from a Point feature click event */
+  function propsWithCoords(feature) {
+    var props = parseProps(feature.properties);
+    var coords = feature.geometry.coordinates;
+    props._lat = coords[1];
+    props._lng = coords[0];
+    return props;
   }
 
   /* --- Legend --- */

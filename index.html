@@ -26,13 +26,10 @@
   <!-- Header -->
   <header class="header">
     <div>
-      <h1 class="header__title">Illinois Oil &amp; Gas</h1>
+      <h1 class="header__title">Illinois Oil &amp; Gas <span class="header__beta">(beta)</span></h1>
       <p class="header__subtitle">Opportunity &amp; Obstacles in the Illinois Basin</p>
     </div>
-    <div class="header__meta">
-      <div>Data current as of 2024</div>
-      <div>22 sources · <a href="data/SOURCES.md" style="color: var(--color-gray-50);">methodology</a></div>
-    </div>
+    <img src="img/nb-logomark.png" alt="Nuclear Barbarians" class="header__logo">
   </header>
 
   <!-- Sidebar -->
@@ -42,12 +39,18 @@
     <div class="sidebar__controls">
       <h2 class="sidebar__controls-title">Map Controls</h2>
       <div class="layer-toggles">
+        <div class="layer-group-label">Production</div>
         <label class="layer-toggle">
-          <input type="checkbox" id="layer-counties" checked> County production (choropleth)
+          <input type="checkbox" id="layer-counties" checked> County choropleth
         </label>
         <label class="layer-toggle">
           <input type="checkbox" id="layer-oil" checked> Oil fields
         </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-wells"> Wells (207K, zoom 8+)
+        </label>
+
+        <div class="layer-group-label">Gas</div>
         <label class="layer-toggle">
           <input type="checkbox" id="layer-gas"> Gas fields
         </label>
@@ -55,22 +58,21 @@
           <input type="checkbox" id="layer-storage"> Gas storage fields
         </label>
         <label class="layer-toggle">
-          <input type="checkbox" id="layer-refineries"> Refineries
-        </label>
-        <label class="layer-toggle">
-          <input type="checkbox" id="layer-pipelines-crude"> Pipelines — crude oil
-        </label>
-        <label class="layer-toggle">
-          <input type="checkbox" id="layer-pipelines-product"> Pipelines — products
-        </label>
-        <label class="layer-toggle">
-          <input type="checkbox" id="layer-pipelines-gas"> Pipelines — natural gas
+          <input type="checkbox" id="layer-pipelines-gas"> Gas pipelines
         </label>
         <label class="layer-toggle">
           <input type="checkbox" id="layer-power-plants"> Gas power plants
         </label>
+
+        <div class="layer-group-label">Midstream & Refining</div>
         <label class="layer-toggle">
-          <input type="checkbox" id="layer-wells"> Wells (207K, zoom 8+)
+          <input type="checkbox" id="layer-refineries"> Refineries
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-pipelines-crude"> Pipelines — crude
+        </label>
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-pipelines-product"> Pipelines — products
         </label>
       </div>
       <div class="filter-group" style="margin-top: var(--space-sm); margin-bottom: 0;">
@@ -180,13 +182,35 @@
       <div id="obstacles-list"></div>
     </section>
 
+    <!-- Tax & Revenue -->
+    <section class="sidebar__section">
+      <h2 class="sidebar__section-title">Tax &amp; Revenue</h2>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric__value metric__value--warning">$0</div>
+          <div class="metric__label">Severance tax</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">$7.1M</div>
+          <div class="metric__label">Avg. annual local property tax</div>
+        </div>
+      </div>
+      <div id="tax-revenue-list"></div>
+    </section>
+
     <!-- ACT 3: What Illinois Gets Right -->
     <section class="sidebar__section">
       <h2 class="sidebar__section-title">What Illinois Gets Right</h2>
       <div id="strengths-list"></div>
     </section>
 
-    <p class="source-citation" style="padding-bottom: var(--space-lg);">Sources: IPRB (2024), IDNR, NPR Illinois, ISGS, USGS, EIA, NETL, FAI</p>
+    <div class="sidebar__sources">
+      <span class="sidebar__sources-btn">22 Sources</span>
+      <div class="sidebar__sources-tip">
+        ISGS, IPRB, EIA, IDNR, USGS, NETL, FAI, HIFLD, Census Bureau, NPR Illinois, ICC, FERC, RBN Energy, S&amp;P Global, Enverus
+        <br><a href="data/SOURCES.md">Full source list &amp; methodology →</a>
+      </div>
+    </div>
 
   </aside>
 
@@ -212,7 +236,7 @@
         </div>
       </div>
       <div style="margin-top: 8px; border-top: var(--border-hairline); padding-top: 6px;">
-        <div class="map-legend__title" style="border: none; padding: 0; margin: 4px 0;">Infrastructure</div>
+        <div class="map-legend__title" style="border: none; padding: 0; margin: 4px 0;">Midstream & Refining</div>
         <div class="map-legend__item">
           <span class="map-legend__circle-swatch" style="background-color: var(--color-ink); border: 2px solid var(--color-paper);"></span> Refineries
         </div>

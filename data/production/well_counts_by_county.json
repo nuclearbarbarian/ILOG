@@ -1,0 +1,818 @@
+{
+  "Crawford": {
+    "total": 25104,
+    "producing": 7836,
+    "ta": 1472,
+    "injection": 2088,
+    "plugged": 9606,
+    "other": 4102
+  },
+  "White": {
+    "total": 15795,
+    "producing": 4883,
+    "ta": 274,
+    "injection": 1140,
+    "plugged": 8170,
+    "other": 1328
+  },
+  "Lawrence": {
+    "total": 15733,
+    "producing": 5308,
+    "ta": 675,
+    "injection": 1180,
+    "plugged": 6860,
+    "other": 1710
+  },
+  "Wayne": {
+    "total": 13471,
+    "producing": 3035,
+    "ta": 142,
+    "injection": 558,
+    "plugged": 9010,
+    "other": 726
+  },
+  "Marion": {
+    "total": 10472,
+    "producing": 4233,
+    "ta": 318,
+    "injection": 1013,
+    "plugged": 4061,
+    "other": 847
+  },
+  "Clay": {
+    "total": 9513,
+    "producing": 2228,
+    "ta": 133,
+    "injection": 436,
+    "plugged": 6068,
+    "other": 648
+  },
+  "Wabash": {
+    "total": 8946,
+    "producing": 2001,
+    "ta": 103,
+    "injection": 407,
+    "plugged": 4489,
+    "other": 1946
+  },
+  "Clark": {
+    "total": 8699,
+    "producing": 1581,
+    "ta": 549,
+    "injection": 431,
+    "plugged": 3072,
+    "other": 3066
+  },
+  "Fayette": {
+    "total": 7849,
+    "producing": 2481,
+    "ta": 57,
+    "injection": 1603,
+    "plugged": 2834,
+    "other": 874
+  },
+  "Hamilton": {
+    "total": 6144,
+    "producing": 1479,
+    "ta": 87,
+    "injection": 374,
+    "plugged": 3795,
+    "other": 409
+  },
+  "Richland": {
+    "total": 5930,
+    "producing": 1278,
+    "ta": 83,
+    "injection": 229,
+    "plugged": 3801,
+    "other": 539
+  },
+  "Jasper": {
+    "total": 4977,
+    "producing": 947,
+    "ta": 56,
+    "injection": 179,
+    "plugged": 3369,
+    "other": 426
+  },
+  "Edwards": {
+    "total": 4768,
+    "producing": 930,
+    "ta": 64,
+    "injection": 202,
+    "plugged": 3148,
+    "other": 424
+  },
+  "Clinton": {
+    "total": 4666,
+    "producing": 1162,
+    "ta": 43,
+    "injection": 209,
+    "plugged": 2625,
+    "other": 627
+  },
+  "Jefferson": {
+    "total": 4649,
+    "producing": 1032,
+    "ta": 86,
+    "injection": 192,
+    "plugged": 2915,
+    "other": 424
+  },
+  "Franklin": {
+    "total": 4169,
+    "producing": 1016,
+    "ta": 83,
+    "injection": 229,
+    "plugged": 2441,
+    "other": 400
+  },
+  "Gallatin": {
+    "total": 4041,
+    "producing": 1041,
+    "ta": 65,
+    "injection": 209,
+    "plugged": 2339,
+    "other": 387
+  },
+  "Washington": {
+    "total": 3312,
+    "producing": 766,
+    "ta": 36,
+    "injection": 207,
+    "plugged": 1900,
+    "other": 403
+  },
+  "Christian": {
+    "total": 2956,
+    "producing": 597,
+    "ta": 27,
+    "injection": 110,
+    "plugged": 2024,
+    "other": 198
+  },
+  "Saline": {
+    "total": 2812,
+    "producing": 604,
+    "ta": 43,
+    "injection": 92,
+    "plugged": 1840,
+    "other": 233
+  },
+  "Cumberland": {
+    "total": 2710,
+    "producing": 358,
+    "ta": 99,
+    "injection": 448,
+    "plugged": 987,
+    "other": 818
+  },
+  "Coles": {
+    "total": 2520,
+    "producing": 445,
+    "ta": 42,
+    "injection": 211,
+    "plugged": 1445,
+    "other": 377
+  },
+  "Effingham": {
+    "total": 2122,
+    "producing": 359,
+    "ta": 50,
+    "injection": 81,
+    "plugged": 1367,
+    "other": 265
+  },
+  "Madison": {
+    "total": 1937,
+    "producing": 312,
+    "ta": 16,
+    "injection": 121,
+    "plugged": 1074,
+    "other": 414
+  },
+  "Sangamon": {
+    "total": 1677,
+    "producing": 133,
+    "ta": 14,
+    "injection": 28,
+    "plugged": 1313,
+    "other": 189
+  },
+  "St. Clair": {
+    "total": 1642,
+    "producing": 236,
+    "ta": 13,
+    "injection": 115,
+    "plugged": 790,
+    "other": 488
+  },
+  "Brown": {
+    "total": 1634,
+    "producing": 197,
+    "ta": 41,
+    "injection": 22,
+    "plugged": 1181,
+    "other": 193
+  },
+  "Bond": {
+    "total": 1530,
+    "producing": 167,
+    "ta": 15,
+    "injection": 65,
+    "plugged": 1108,
+    "other": 175
+  },
+  "Montgomery": {
+    "total": 1361,
+    "producing": 56,
+    "ta": 15,
+    "injection": 39,
+    "plugged": 794,
+    "other": 457
+  },
+  "Edgar": {
+    "total": 1277,
+    "producing": 219,
+    "ta": 24,
+    "injection": 43,
+    "plugged": 718,
+    "other": 273
+  },
+  "McDonough": {
+    "total": 1264,
+    "producing": 237,
+    "ta": 6,
+    "injection": 41,
+    "plugged": 562,
+    "other": 418
+  },
+  "Schuyler": {
+    "total": 1162,
+    "producing": 96,
+    "ta": 43,
+    "injection": 8,
+    "plugged": 745,
+    "other": 270
+  },
+  "Macoupin": {
+    "total": 1126,
+    "producing": 214,
+    "ta": 14,
+    "injection": 37,
+    "plugged": 568,
+    "other": 293
+  },
+  "Shelby": {
+    "total": 1072,
+    "producing": 110,
+    "ta": 30,
+    "injection": 42,
+    "plugged": 528,
+    "other": 362
+  },
+  "Adams": {
+    "total": 1046,
+    "producing": 64,
+    "ta": 20,
+    "injection": 2,
+    "plugged": 604,
+    "other": 356
+  },
+  "Douglas": {
+    "total": 1030,
+    "producing": 67,
+    "ta": 10,
+    "injection": 33,
+    "plugged": 702,
+    "other": 218
+  },
+  "Macon": {
+    "total": 1014,
+    "producing": 165,
+    "ta": 7,
+    "injection": 13,
+    "plugged": 681,
+    "other": 148
+  },
+  "LaSalle": {
+    "total": 874,
+    "producing": 5,
+    "ta": 2,
+    "injection": 201,
+    "plugged": 81,
+    "other": 585
+  },
+  "Champaign": {
+    "total": 834,
+    "producing": 14,
+    "ta": 4,
+    "injection": 224,
+    "plugged": 300,
+    "other": 292
+  },
+  "Kankakee": {
+    "total": 738,
+    "producing": 0,
+    "ta": 2,
+    "injection": 354,
+    "plugged": 77,
+    "other": 305
+  },
+  "Iroquois": {
+    "total": 731,
+    "producing": 2,
+    "ta": 1,
+    "injection": 34,
+    "plugged": 110,
+    "other": 584
+  },
+  "Williamson": {
+    "total": 721,
+    "producing": 88,
+    "ta": 17,
+    "injection": 27,
+    "plugged": 449,
+    "other": 140
+  },
+  "Randolph": {
+    "total": 680,
+    "producing": 120,
+    "ta": 9,
+    "injection": 37,
+    "plugged": 339,
+    "other": 175
+  },
+  "Perry": {
+    "total": 663,
+    "producing": 41,
+    "ta": 5,
+    "injection": 13,
+    "plugged": 467,
+    "other": 137
+  },
+  "Livingston": {
+    "total": 650,
+    "producing": 7,
+    "ta": 2,
+    "injection": 187,
+    "plugged": 15,
+    "other": 439
+  },
+  "Pike": {
+    "total": 646,
+    "producing": 116,
+    "ta": 11,
+    "injection": 1,
+    "plugged": 366,
+    "other": 152
+  },
+  "McLean": {
+    "total": 618,
+    "producing": 38,
+    "ta": 2,
+    "injection": 147,
+    "plugged": 266,
+    "other": 165
+  },
+  "Morgan": {
+    "total": 543,
+    "producing": 61,
+    "ta": 10,
+    "injection": 103,
+    "plugged": 175,
+    "other": 194
+  },
+  "Lake": {
+    "total": 538,
+    "producing": 2,
+    "ta": 0,
+    "injection": 2,
+    "plugged": 13,
+    "other": 521
+  },
+  "Will": {
+    "total": 536,
+    "producing": 3,
+    "ta": 0,
+    "injection": 1,
+    "plugged": 64,
+    "other": 468
+  },
+  "Cook": {
+    "total": 525,
+    "producing": 0,
+    "ta": 0,
+    "injection": 33,
+    "plugged": 0,
+    "other": 492
+  },
+  "Monroe": {
+    "total": 518,
+    "producing": 85,
+    "ta": 9,
+    "injection": 11,
+    "plugged": 188,
+    "other": 225
+  },
+  "Jackson": {
+    "total": 398,
+    "producing": 17,
+    "ta": 2,
+    "injection": 1,
+    "plugged": 184,
+    "other": 194
+  },
+  "Kendall": {
+    "total": 374,
+    "producing": 0,
+    "ta": 0,
+    "injection": 3,
+    "plugged": 43,
+    "other": 328
+  },
+  "Kane": {
+    "total": 319,
+    "producing": 1,
+    "ta": 1,
+    "injection": 4,
+    "plugged": 0,
+    "other": 313
+  },
+  "Peoria": {
+    "total": 280,
+    "producing": 4,
+    "ta": 1,
+    "injection": 51,
+    "plugged": 36,
+    "other": 188
+  },
+  "De Witt": {
+    "total": 269,
+    "producing": 73,
+    "ta": 1,
+    "injection": 12,
+    "plugged": 146,
+    "other": 37
+  },
+  "Henry": {
+    "total": 262,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 2,
+    "other": 260
+  },
+  "Moultrie": {
+    "total": 262,
+    "producing": 17,
+    "ta": 2,
+    "injection": 1,
+    "plugged": 171,
+    "other": 71
+  },
+  "Ogle": {
+    "total": 240,
+    "producing": 0,
+    "ta": 0,
+    "injection": 7,
+    "plugged": 16,
+    "other": 217
+  },
+  "Logan": {
+    "total": 235,
+    "producing": 16,
+    "ta": 2,
+    "injection": 60,
+    "plugged": 109,
+    "other": 48
+  },
+  "Hancock": {
+    "total": 233,
+    "producing": 9,
+    "ta": 5,
+    "injection": 0,
+    "plugged": 59,
+    "other": 160
+  },
+  "Vermilion": {
+    "total": 206,
+    "producing": 1,
+    "ta": 3,
+    "injection": 1,
+    "plugged": 81,
+    "other": 120
+  },
+  "Ford": {
+    "total": 194,
+    "producing": 3,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 4,
+    "other": 187
+  },
+  "Piatt": {
+    "total": 192,
+    "producing": 4,
+    "ta": 0,
+    "injection": 6,
+    "plugged": 78,
+    "other": 104
+  },
+  "Warren": {
+    "total": 191,
+    "producing": 0,
+    "ta": 0,
+    "injection": 19,
+    "plugged": 52,
+    "other": 120
+  },
+  "Pope": {
+    "total": 188,
+    "producing": 0,
+    "ta": 1,
+    "injection": 0,
+    "plugged": 17,
+    "other": 170
+  },
+  "Knox": {
+    "total": 186,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 27,
+    "other": 159
+  },
+  "Henderson": {
+    "total": 184,
+    "producing": 0,
+    "ta": 0,
+    "injection": 1,
+    "plugged": 102,
+    "other": 81
+  },
+  "McHenry": {
+    "total": 181,
+    "producing": 1,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 2,
+    "other": 178
+  },
+  "Winnebago": {
+    "total": 180,
+    "producing": 0,
+    "ta": 4,
+    "injection": 28,
+    "plugged": 1,
+    "other": 147
+  },
+  "Woodford": {
+    "total": 174,
+    "producing": 16,
+    "ta": 2,
+    "injection": 0,
+    "plugged": 8,
+    "other": 148
+  },
+  "Tazewell": {
+    "total": 161,
+    "producing": 21,
+    "ta": 2,
+    "injection": 6,
+    "plugged": 67,
+    "other": 65
+  },
+  "Fulton": {
+    "total": 148,
+    "producing": 1,
+    "ta": 1,
+    "injection": 0,
+    "plugged": 42,
+    "other": 104
+  },
+  "Massac": {
+    "total": 144,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 1,
+    "other": 143
+  },
+  "Greene": {
+    "total": 142,
+    "producing": 0,
+    "ta": 6,
+    "injection": 0,
+    "plugged": 79,
+    "other": 57
+  },
+  "Mercer": {
+    "total": 135,
+    "producing": 0,
+    "ta": 0,
+    "injection": 2,
+    "plugged": 9,
+    "other": 124
+  },
+  "DuPage": {
+    "total": 118,
+    "producing": 0,
+    "ta": 0,
+    "injection": 3,
+    "plugged": 0,
+    "other": 115
+  },
+  "Pulaski": {
+    "total": 116,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 1,
+    "other": 115
+  },
+  "Stark": {
+    "total": 109,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 44,
+    "other": 65
+  },
+  "Hardin": {
+    "total": 90,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 7,
+    "other": 83
+  },
+  "Union": {
+    "total": 88,
+    "producing": 0,
+    "ta": 1,
+    "injection": 3,
+    "plugged": 19,
+    "other": 65
+  },
+  "Bureau": {
+    "total": 85,
+    "producing": 16,
+    "ta": 0,
+    "injection": 1,
+    "plugged": 29,
+    "other": 39
+  },
+  "Grundy": {
+    "total": 85,
+    "producing": 1,
+    "ta": 0,
+    "injection": 1,
+    "plugged": 20,
+    "other": 63
+  },
+  "Lee": {
+    "total": 83,
+    "producing": 5,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 33,
+    "other": 45
+  },
+  "DeKalb": {
+    "total": 78,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 27,
+    "other": 51
+  },
+  "Mason": {
+    "total": 78,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 45,
+    "other": 33
+  },
+  "Jersey": {
+    "total": 76,
+    "producing": 0,
+    "ta": 1,
+    "injection": 5,
+    "plugged": 35,
+    "other": 35
+  },
+  "Alexander": {
+    "total": 69,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 6,
+    "other": 63
+  },
+  "Rock Island": {
+    "total": 62,
+    "producing": 0,
+    "ta": 0,
+    "injection": 1,
+    "plugged": 12,
+    "other": 49
+  },
+  "Boone": {
+    "total": 60,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 0,
+    "other": 60
+  },
+  "Scott": {
+    "total": 52,
+    "producing": 0,
+    "ta": 1,
+    "injection": 0,
+    "plugged": 34,
+    "other": 17
+  },
+  "Johnson": {
+    "total": 48,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 18,
+    "other": 30
+  },
+  "Carroll": {
+    "total": 46,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 2,
+    "other": 44
+  },
+  "Cass": {
+    "total": 46,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 36,
+    "other": 10
+  },
+  "Menard": {
+    "total": 35,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 27,
+    "other": 8
+  },
+  "Putnam": {
+    "total": 35,
+    "producing": 7,
+    "ta": 0,
+    "injection": 1,
+    "plugged": 4,
+    "other": 23
+  },
+  "Marshall": {
+    "total": 26,
+    "producing": 1,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 1,
+    "other": 24
+  },
+  "Calhoun": {
+    "total": 21,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 13,
+    "other": 8
+  },
+  "Whiteside": {
+    "total": 18,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 4,
+    "other": 14
+  },
+  "Stephenson": {
+    "total": 17,
+    "producing": 0,
+    "ta": 0,
+    "injection": 2,
+    "plugged": 2,
+    "other": 13
+  },
+  "Jo Daviess": {
+    "total": 11,
+    "producing": 0,
+    "ta": 0,
+    "injection": 0,
+    "plugged": 0,
+    "other": 11
+  }
+}

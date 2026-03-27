@@ -24,7 +24,9 @@
           "Petrochemical feedstocks"
         ],
         "note": "Second-largest in Illinois. Built 1972; one of the newest US refineries.",
-        "source": "EIA Refinery Capacity Report (Jan 2025)"
+        "source": "EIA Refinery Capacity Report (Jan 2025)",
+        "photo": "img/refineries/exxonmobil-joliet.jpg",
+        "photo_credit": "Goose Green Photography, CC BY 4.0, via Wikimedia Commons"
       },
       "geometry": {
         "type": "Point",
@@ -49,7 +51,9 @@
           "Hydrocarbon solvents"
         ],
         "note": "Owned by CITGO (PDVSA subsidiary)",
-        "source": "EIA Refinery Capacity Report (Jan 2025)"
+        "source": "EIA Refinery Capacity Report (Jan 2025)",
+        "photo": "img/refineries/citgo-lemont.jpg",
+        "photo_credit": "Alfred Twu, CC0 1.0, via Wikimedia Commons"
       },
       "geometry": {
         "type": "Point",
@@ -74,7 +78,9 @@
           "LPG"
         ],
         "note": "Largest capacity in Illinois. Phillips 66 acquired Cenovus's 50% stake in late 2025.",
-        "source": "EIA Refinery Capacity Report (Jan 2025)"
+        "source": "EIA Refinery Capacity Report (Jan 2025)",
+        "photo": "img/refineries/phillips66-wood-river.jpg",
+        "photo_credit": "CBreeze, CC BY-SA 3.0, via Wikimedia Commons"
       },
       "geometry": {
         "type": "Point",
@@ -100,7 +106,9 @@
           "Petroleum coke"
         ],
         "note": "Located in Crawford County, one of the state's top oil-producing counties",
-        "source": "EIA Refinery Capacity Report (Jan 2025)"
+        "source": "EIA Refinery Capacity Report (Jan 2025)",
+        "photo": "",
+        "photo_credit": ""
       },
       "geometry": {
         "type": "Point",

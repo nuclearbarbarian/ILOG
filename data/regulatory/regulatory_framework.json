@@ -180,6 +180,50 @@
       "source": "FAI State Permitting Playbook Part 2, p. 60"
     }
   ],
+  "tax_and_revenue": {
+    "severance_tax": {
+      "status": "None",
+      "note": "Illinois is one of the few oil-producing states with no conventional severance tax on oil and gas production.",
+      "source": "NCSL State Oil and Gas Severance Taxes",
+      "source_url": "https://www.ncsl.org/energy/state-oil-and-gas-severance-taxes",
+      "source_type": "government_adjacent"
+    },
+    "production_assessment": {
+      "rate_pct": 0.1,
+      "description": "Assessment on gross revenues of oil and gas produced from each well. Funds IDNR regulatory operations.",
+      "estimated_annual_revenue_usd": 490000,
+      "confidence": "[ESTIMATE] — calculated from ~7M bbl/yr × ~$70/bbl × 0.1%",
+      "source": "Illinois Oil and Gas Act (225 ILCS 725)",
+      "source_url": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=1391&ChapterID=24",
+      "source_type": "primary_government",
+      "gap": "Actual annual revenue not published by IDNR"
+    },
+    "hvhf_tax": {
+      "rate_pct_range": "3–6",
+      "description": "Tax on value of oil and gas extracted from HVHF wells. Scales with production volume (6% for 100+ bbl/day).",
+      "revenue_collected_usd": 0,
+      "note": "No high-volume horizontal fracking has occurred in Illinois. Zero revenue generated.",
+      "source": "Hydraulic Fracturing Tax Act (35 ILCS 450)",
+      "source_url": "https://www.ilga.gov/legislation/ilcs/ilcs4.asp?DocName=003504500HArt.+2&ActID=3494&ChapterID=8",
+      "source_type": "primary_government"
+    },
+    "property_tax": {
+      "description": "Ad valorem property tax on estimated oil reserves in the ground. Primary local revenue mechanism.",
+      "total_2007_2023_usd": 121100000,
+      "average_annual_usd": 7120000,
+      "school_share_pct": 60,
+      "note": "Revenue stays entirely local — distributed to counties, townships, cities, and school districts. No state share.",
+      "source": "Illinois Petroleum Resources Board, citing IL Dept of Revenue data (March 2025)",
+      "source_url": "https://illinoispetroleumresourcesboard.org/2025/03/05/illinois-oil-reserve-property-tax-revenue-has-averaged-7-1-million-per-year-since-2007/",
+      "source_type": "advocacy",
+      "confidence": "[DATED: 2025-03] — IPRB is industry-funded board; underlying govt data not independently published",
+      "gap": "Per-county year-by-year breakdowns available in IPRB PDFs but not yet digitized"
+    },
+    "county_severance_tax": {
+      "status": "None",
+      "note": "Illinois counties do not impose severance or production taxes."
+    }
+  },
   "basin_resources": {
     "known_reservoirs": {
       "source": "ISGS/DOE research (multiple studies); NETL Basin Oriented Strategies for CO2 Enhanced Oil Recovery: Illinois and Michigan Basins (2021)",
@@ -238,6 +282,76 @@
     "permitting_dashboard": {
       "has_dashboard": true,
       "real_time_tracking": false
+    }
+  },
+
+  "texas_benchmark": {
+    "permit_fee": {
+      "value": "$500–$750",
+      "note": "Scaled by well depth (W-1 permit). Includes 150% surcharge under Statewide Rule 3.78.",
+      "source": "RRC Oil & Gas Fees & Surcharges",
+      "source_url": "https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/oil-gas-fees-surcharges/",
+      "access_date": "2026-03-26"
+    },
+    "surety_bond": {
+      "value": "$25K–$250K blanket",
+      "note": "Blanket bond: $25K (≤10 wells), $50K (11–99), $250K (100+). TX NRC §91.1042. At 100 wells, effective per-well bond is $2,500.",
+      "source": "TX Natural Resources Code §91.1042",
+      "source_url": "https://texas.public.law/statutes/tex._nat._resources_code_section_91.1042",
+      "access_date": "2026-03-26"
+    },
+    "plugging_cost": {
+      "value": "~$34,000",
+      "note": "[ESTIMATE] State-managed plugging avg FY2024. Excludes surface reclamation. Deep or complex wells can far exceed this.",
+      "source": "RRC Oilfield Cleanup Program Annual Report 2024",
+      "source_url": "https://www.rrc.texas.gov/media/iadli5ig/2024-oilfield-cleanup-program-annual-report-final.pdf",
+      "access_date": "2026-03-26"
+    },
+    "bond_cost_gap": {
+      "value": "~92%",
+      "note": "[ESTIMATE] Blanket bond basis ($250K ÷ 100 wells = $2,500/well vs. ~$34K plugging cost). Individual bond gap ~67%.",
+      "source": "Derived from §91.1042 + RRC FY2024 costs"
+    },
+    "orphan_wells": {
+      "value": "8,925",
+      "note": "[DATED: 2025-05] Growing ~600/yr despite active plugging (~1,700 plugged in FY2024). Legislature approved $100M for FY2026–27.",
+      "source": "RRC via Inside Climate News, May 2025",
+      "source_url": "https://insideclimatenews.org/news/25062025/texas-increases-orphan-oil-well-plugging-budget/",
+      "access_date": "2026-03-26"
+    },
+    "hvhf": {
+      "value": "No permit req'd",
+      "note": "Authorized under standard W-1 drilling permit. Chemical disclosure via FracFocus (Statewide Rule 29).",
+      "source": "RRC Hydraulic Fracturing FAQs",
+      "source_url": "https://www.rrc.texas.gov/about-us/faqs/oil-gas-faq/hydraulic-fracturing-faqs/",
+      "access_date": "2026-03-26"
+    }
+  },
+
+  "tooltips": {
+    "permit_fee": {
+      "il": "Flat fee for new drill or conversion permit. Set by IDNR.",
+      "tx": "Scaled by well depth ($500–$750). Includes 150% surcharge under Rule 3.78. Expedited processing available for $375."
+    },
+    "surety_bond": {
+      "il": "Per-well bond required by IDNR. Increased from $1,500 to $10,000/well via SB 2463 (2025).",
+      "tx": "Blanket bond covers all wells: $25K (≤10 wells), $50K (11–99), $250K (100+). TX NRC §91.1042. At 100 wells, effective per-well bond is $2,500."
+    },
+    "plugging_cost": {
+      "il": "Estimated average from NPR Illinois/Northwestern. Varies by depth and condition.",
+      "tx": "State-managed plugging avg, FY2024 (RRC). Excludes surface reclamation. Deep or complex wells can far exceed this."
+    },
+    "bond_cost_gap": {
+      "il": "Gap between $10K bond and ~$100K plugging cost. Taxpayers cover the shortfall for orphan wells.",
+      "tx": "Blanket bond basis. $250K bond ÷ 100 wells = $2,500/well vs. ~$34K plugging cost. Individual bond gap is lower (~67%)."
+    },
+    "orphan_wells": {
+      "il": "Wells with no solvent operator. State liable for plugging costs. Source: IDNR/NPR Illinois.",
+      "tx": "Growing ~600/yr despite active plugging (~1,700 plugged in FY2024). Legislature approved $100M for FY2026–27."
+    },
+    "hvhf": {
+      "il": "IL created a standalone HVHF permitting regime in 2013 (225 ILCS 732). Zero permits issued to date.",
+      "tx": "No separate permit required. Fracking authorized under standard W-1 drilling permit. Chemical disclosure via FracFocus (Rule 29)."
     }
   }
 }

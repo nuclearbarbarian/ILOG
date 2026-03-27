@@ -1,1 +1,934 @@
-{"type": "FeatureCollection", "metadata": {"description": "Natural gas power plants in Illinois with >= 25 MW gas capacity", "source": "EIA Form 860, US Energy Atlas ArcGIS service", "source_url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/Power_Plants_in_the_U_S_/FeatureServer", "access_date": "2026-03-25", "confidence": "High \u2014 primary federal government data", "filter": "StateName = Illinois, NG_MW >= 25", "known_gaps": "Excludes plants < 25 MW gas capacity. Some plants may have additional non-gas capacity."}, "features": [{"type": "Feature", "properties": {"name": "Elwood Energy LLC", "operator": "Elwood Energy LLC", "capacity_mw": 1350, "total_mw": 1350, "fuel_primary": "natural gas", "county": "Will", "city": "Elwood", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.1236000002684, 41.4388000000585]}}, {"type": "Feature", "properties": {"name": "Kendall County Generation Facility", "operator": "Dynegy Kendall Energy LLC", "capacity_mw": 1140, "total_mw": 1140, "fuel_primary": "natural gas", "county": "Kendall", "city": "Minooka", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.2581000001633, 41.4796999997692]}}, {"type": "Feature", "properties": {"name": "Aurora", "operator": "Aurora Generation LLC", "capacity_mw": 941, "total_mw": 941, "fuel_primary": "natural gas", "county": "DuPage", "city": "Aurora", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.2265000002448, 41.8150999997344]}}, {"type": "Feature", "properties": {"name": "Lee Energy Facility", "operator": "Lee County Generating Station", "capacity_mw": 676.8, "total_mw": 676.8, "fuel_primary": "natural gas", "county": "Lee", "city": "Dixon", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.405400000279, 41.828700000259]}}, {"type": "Feature", "properties": {"name": "Holland Energy Facility", "operator": "NAES Corporation - (WA)", "capacity_mw": 624.3, "total_mw": 624.3, "fuel_primary": "natural gas", "county": "Shelby", "city": "Beecher City", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.758405999617, 39.2231440001015]}}, {"type": "Feature", "properties": {"name": "Lincoln Generating Facility", "operator": "Lincoln Generating Facility LLC", "capacity_mw": 622.9, "total_mw": 622.9, "fuel_primary": "natural gas", "county": "Will", "city": "Manhattan", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.9436120003483, 41.3933149997558]}}, {"type": "Feature", "properties": {"name": "Nelson Energy Center", "operator": "Invenergy Services LLC", "capacity_mw": 586, "total_mw": 586, "fuel_primary": "natural gas", "county": "Lee", "city": "Rock Falls", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.6072219996423, 41.7744439997318]}}, {"type": "Feature", "properties": {"name": "University Park North", "operator": "LSP University Park LLC", "capacity_mw": 540, "total_mw": 540, "fuel_primary": "natural gas", "county": "Will", "city": "University Park", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.7514000000282, 41.4424999997683]}}, {"type": "Feature", "properties": {"name": "Cordova Energy", "operator": "Cordova Energy Co LLC", "capacity_mw": 521.2, "total_mw": 521.2, "fuel_primary": "natural gas", "county": "Rock Island", "city": "Cordova", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-90.2796790003576, 41.7122160003297]}}, {"type": "Feature", "properties": {"name": "Grand Tower Energy Center LLC", "operator": "Mainline Generation LLC", "capacity_mw": 511, "total_mw": 511, "fuel_primary": "natural gas", "county": "Jackson", "city": "Grand Tower", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.511160999688, 37.6577000001244]}}, {"type": "Feature", "properties": {"name": "Elgin Energy Center LLC", "operator": "Elgin Energy Center LLC", "capacity_mw": 495, "total_mw": 495, "fuel_primary": "natural gas", "county": "Kane", "city": "Elgin", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.2445719999069, 42.0000610002782]}}, {"type": "Feature", "properties": {"name": "Venice", "operator": "Union Electric Co - (MO)", "capacity_mw": 487, "total_mw": 487, "fuel_primary": "natural gas", "county": "Madison", "city": "Venice", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-90.1764000002645, 38.6641999997114]}}, {"type": "Feature", "properties": {"name": "Zion Energy Center", "operator": "Zion Energy LLC", "capacity_mw": 456, "total_mw": 456, "fuel_primary": "natural gas", "county": "Lake", "city": "Zion", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.8950000002266, 42.4776000000122]}}, {"type": "Feature", "properties": {"name": "Goose Creek Energy Center", "operator": "Union Electric Co - (MO)", "capacity_mw": 432, "total_mw": 432, "fuel_primary": "natural gas", "county": "Piatt", "city": "Monticello", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.599867000074, 40.1069309998923]}}, {"type": "Feature", "properties": {"name": "Rocky Road Power LLC", "operator": "Rocky Road Power LLC", "capacity_mw": 338, "total_mw": 338, "fuel_primary": "natural gas", "county": "Kane", "city": "East Dundee", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.2397000004382, 42.0931000002096]}}, {"type": "Feature", "properties": {"name": "Energy Shelby County", "operator": "Shelby County Energy Center, LLC", "capacity_mw": 336, "total_mw": 336, "fuel_primary": "natural gas", "county": "Shelby", "city": "Neoga", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.4771999998686, 39.2794000002952]}}, {"type": "Feature", "properties": {"name": "Calumet Energy Team LLC", "operator": "IPA Operations Inc - Calumet", "capacity_mw": 319.7, "total_mw": 319.7, "fuel_primary": "natural gas", "county": "Cook", "city": "Chicago", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.5562999996128, 41.6835000002656]}}, {"type": "Feature", "properties": {"name": "Pinckneyville", "operator": "Union Electric Co - (MO)", "capacity_mw": 316, "total_mw": 316, "fuel_primary": "natural gas", "county": "Perry", "city": "Pinckneyville", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.3467000003649, 38.1114000003389]}}, {"type": "Feature", "properties": {"name": "NRG Rockford I", "operator": "Rockford Generation LLC", "capacity_mw": 300.1, "total_mw": 300.1, "fuel_primary": "natural gas", "county": "Winnebago", "city": "Rockford", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.1012019999227, 42.2385579997381]}}, {"type": "Feature", "properties": {"name": "University Park South", "operator": "University Park Energy LLC", "capacity_mw": 300, "total_mw": 300, "fuel_primary": "natural gas", "county": "Will", "city": "University Park", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.7531890003064, 41.4408929998732]}}, {"type": "Feature", "properties": {"name": "Crete Energy Venture LLC", "operator": "Crete Energy Venture LLC", "capacity_mw": 300, "total_mw": 300, "fuel_primary": "natural gas", "county": "Will", "city": "Crete", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.6187000002821, 41.4294439997477]}}, {"type": "Feature", "properties": {"name": "Raccoon Creek Energy Center", "operator": "Union Electric Co - (MO)", "capacity_mw": 300, "total_mw": 300, "fuel_primary": "natural gas", "county": "Clay", "city": "Flora", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.5391999996065, 38.6995999996519]}}, {"type": "Feature", "properties": {"name": "Southeast Chicago Energy Project", "operator": "Exelon Power", "capacity_mw": 296, "total_mw": 296, "fuel_primary": "natural gas", "county": "Cook", "city": "Chicago", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.5448999995683, 41.7180999998293]}}, {"type": "Feature", "properties": {"name": "MEPI GT Facility", "operator": "Midwest Electric Power Inc", "capacity_mw": 239, "total_mw": 239, "fuel_primary": "natural gas", "county": "Massac", "city": "Joppa", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.8661000001426, 37.2174999996722]}}, {"type": "Feature", "properties": {"name": "Gibson City Energy Center LLC", "operator": "Mainline Generation LLC", "capacity_mw": 228, "total_mw": 228, "fuel_primary": "natural gas", "county": "Ford", "city": "Gibson City", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.3987000001136, 40.4704999998935]}}, {"type": "Feature", "properties": {"name": "Kinmundy", "operator": "Union Electric Co - (MO)", "capacity_mw": 206, "total_mw": 206, "fuel_primary": "natural gas", "county": "Marion", "city": "Patoka", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.0128000001482, 38.7618999997758]}}, {"type": "Feature", "properties": {"name": "Morris Cogeneration LLC", "operator": "Morris Cogeneration LLC", "capacity_mw": 194, "total_mw": 194, "fuel_primary": "natural gas", "county": "Grundy", "city": "Morris", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.3327779998628, 41.4119439997455]}}, {"type": "Feature", "properties": {"name": "Tilton", "operator": "Tilton Energy LLC", "capacity_mw": 180.4, "total_mw": 180.4, "fuel_primary": "natural gas", "county": "Vermilion", "city": "Tilton", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.6538179995843, 40.106125000172]}}, {"type": "Feature", "properties": {"name": "Alsey", "operator": "Prairie Power, Inc", "capacity_mw": 163, "total_mw": 163, "fuel_primary": "natural gas", "county": "Scott", "city": "Alsey", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-90.4360200002668, 39.5697709999291]}}, {"type": "Feature", "properties": {"name": "NRG Rockford II Energy Center", "operator": "Rockford Generation LLC", "capacity_mw": 160.9, "total_mw": 160.9, "fuel_primary": "natural gas", "county": "Winnebago", "city": "Rockford", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.1010999998154, 42.2382999999889]}}, {"type": "Feature", "properties": {"name": "Marion", "operator": "Southern Illinois Power Coop", "capacity_mw": 140, "total_mw": 430, "fuel_primary": "coal", "county": "Williamson", "city": "Marion", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.9531140003951, 37.619746999888]}}, {"type": "Feature", "properties": {"name": "Interstate", "operator": "City of Springfield - (IL)", "capacity_mw": 112, "total_mw": 112, "fuel_primary": "natural gas", "county": "Sangamon", "city": "Springfield", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.5890999997515, 39.8232999998006]}}, {"type": "Feature", "properties": {"name": "University of Illinois Abbott Power Plt", "operator": "University of Illinois", "capacity_mw": 82, "total_mw": 82, "fuel_primary": "natural gas", "county": "Champaign", "city": "Champaign", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.2415280001761, 40.1051689996735]}}, {"type": "Feature", "properties": {"name": "Moline", "operator": "MidAmerican Energy Co", "capacity_mw": 66.7, "total_mw": 69.9, "fuel_primary": "natural gas", "county": "Rock Island", "city": "Moline", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-90.534021000112, 41.5099590001831]}}, {"type": "Feature", "properties": {"name": "University of Illinois Cogen Facility", "operator": "University of Illinois", "capacity_mw": 55.7, "total_mw": 55.7, "fuel_primary": "natural gas", "county": "Cook", "city": "Chicago", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.6523999999252, 41.8675000003188]}}, {"type": "Feature", "properties": {"name": "Freedom Power Project", "operator": "Southwestern Electric Coop Inc - (IL)", "capacity_mw": 45, "total_mw": 45, "fuel_primary": "natural gas", "county": "Fayette", "city": "St. Elmo", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.858979999913, 39.1033329998835]}}, {"type": "Feature", "properties": {"name": "Princeton (IL)", "operator": "City of Princeton - (IL)", "capacity_mw": 37.7, "total_mw": 37.7, "fuel_primary": "natural gas", "county": "Bureau", "city": "Princeton", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.4648719997718, 41.3755280001259]}}, {"type": "Feature", "properties": {"name": "Archer Daniels Midland Peoria", "operator": "Archer Daniels Midland Co", "capacity_mw": 30, "total_mw": 30, "fuel_primary": "natural gas", "county": "Peoria", "city": "Peoria", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-89.6049110000306, 40.6771879997937]}}, {"type": "Feature", "properties": {"name": "Winnetka", "operator": "Village of Winnetka - (IL)", "capacity_mw": 28.2, "total_mw": 33.4, "fuel_primary": "natural gas", "county": "Cook", "city": "Winnetka", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-87.7310250002519, 42.1155889998903]}}, {"type": "Feature", "properties": {"name": "Geneva Generation Facility", "operator": "City of Geneva- (IL)", "capacity_mw": 27, "total_mw": 27, "fuel_primary": "natural gas", "county": "Kane", "city": "Geneva", "source": "EIA Form 860, via ArcGIS"}, "geometry": {"type": "Point", "coordinates": [-88.2711000003402, 41.8911000002167]}}]}
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "description": "Natural gas power plants in Illinois with >= 25 MW gas capacity",
+    "source": "EIA Form 860, US Energy Atlas ArcGIS service",
+    "source_url": "https://services1.arcgis.com/0MSEUqKaxRlEPj5g/arcgis/rest/services/Power_Plants_in_the_U_S_/FeatureServer",
+    "access_date": "2026-03-25",
+    "confidence": "High \u2014 primary federal government data",
+    "filter": "StateName = Illinois, NG_MW >= 25",
+    "known_gaps": "Excludes plants < 25 MW gas capacity. Some plants may have additional non-gas capacity."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Elwood Energy LLC",
+        "operator": "Elwood Energy LLC",
+        "capacity_mw": 1350,
+        "total_mw": 1350,
+        "fuel_primary": "natural gas",
+        "county": "Will",
+        "city": "Elwood",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.1236000002684,
+          41.4388000000585
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kendall County Generation Facility",
+        "operator": "Dynegy Kendall Energy LLC",
+        "capacity_mw": 1140,
+        "total_mw": 1140,
+        "fuel_primary": "natural gas",
+        "county": "Kendall",
+        "city": "Minooka",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2581000001633,
+          41.4796999997692
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Aurora",
+        "operator": "Aurora Generation LLC",
+        "capacity_mw": 941,
+        "total_mw": 941,
+        "fuel_primary": "natural gas",
+        "county": "DuPage",
+        "city": "Aurora",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2265000002448,
+          41.8150999997344
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lee Energy Facility",
+        "operator": "Lee County Generating Station",
+        "capacity_mw": 676.8,
+        "total_mw": 676.8,
+        "fuel_primary": "natural gas",
+        "county": "Lee",
+        "city": "Dixon",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.405400000279,
+          41.828700000259
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Holland Energy Facility",
+        "operator": "NAES Corporation - (WA)",
+        "capacity_mw": 624.3,
+        "total_mw": 624.3,
+        "fuel_primary": "natural gas",
+        "county": "Shelby",
+        "city": "Beecher City",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.758405999617,
+          39.2231440001015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lincoln Generating Facility",
+        "operator": "Lincoln Generating Facility LLC",
+        "capacity_mw": 622.9,
+        "total_mw": 622.9,
+        "fuel_primary": "natural gas",
+        "county": "Will",
+        "city": "Manhattan",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.9436120003483,
+          41.3933149997558
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nelson Energy Center",
+        "operator": "Invenergy Services LLC",
+        "capacity_mw": 586,
+        "total_mw": 586,
+        "fuel_primary": "natural gas",
+        "county": "Lee",
+        "city": "Rock Falls",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.6072219996423,
+          41.7744439997318
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "University Park North",
+        "operator": "LSP University Park LLC",
+        "capacity_mw": 540,
+        "total_mw": 540,
+        "fuel_primary": "natural gas",
+        "county": "Will",
+        "city": "University Park",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.7514000000282,
+          41.4424999997683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Cordova Energy",
+        "operator": "Cordova Energy Co LLC",
+        "capacity_mw": 521.2,
+        "total_mw": 521.2,
+        "fuel_primary": "natural gas",
+        "county": "Rock Island",
+        "city": "Cordova",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.2796790003576,
+          41.7122160003297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Grand Tower Energy Center LLC",
+        "operator": "Mainline Generation LLC",
+        "capacity_mw": 511,
+        "total_mw": 511,
+        "fuel_primary": "natural gas",
+        "county": "Jackson",
+        "city": "Grand Tower",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.511160999688,
+          37.6577000001244
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Elgin Energy Center LLC",
+        "operator": "Elgin Energy Center LLC",
+        "capacity_mw": 495,
+        "total_mw": 495,
+        "fuel_primary": "natural gas",
+        "county": "Kane",
+        "city": "Elgin",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2445719999069,
+          42.0000610002782
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Venice",
+        "operator": "Union Electric Co - (MO)",
+        "capacity_mw": 487,
+        "total_mw": 487,
+        "fuel_primary": "natural gas",
+        "county": "Madison",
+        "city": "Venice",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.1764000002645,
+          38.6641999997114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Zion Energy Center",
+        "operator": "Zion Energy LLC",
+        "capacity_mw": 456,
+        "total_mw": 456,
+        "fuel_primary": "natural gas",
+        "county": "Lake",
+        "city": "Zion",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.8950000002266,
+          42.4776000000122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Goose Creek Energy Center",
+        "operator": "Union Electric Co - (MO)",
+        "capacity_mw": 432,
+        "total_mw": 432,
+        "fuel_primary": "natural gas",
+        "county": "Piatt",
+        "city": "Monticello",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "img/plants/goose-creek-energy-center.jpg",
+        "photo_credit": "Dual Freq, CC BY 2.5, via Wikimedia Commons"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.599867000074,
+          40.1069309998923
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Rocky Road Power LLC",
+        "operator": "Rocky Road Power LLC",
+        "capacity_mw": 338,
+        "total_mw": 338,
+        "fuel_primary": "natural gas",
+        "county": "Kane",
+        "city": "East Dundee",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2397000004382,
+          42.0931000002096
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Energy Shelby County",
+        "operator": "Shelby County Energy Center, LLC",
+        "capacity_mw": 336,
+        "total_mw": 336,
+        "fuel_primary": "natural gas",
+        "county": "Shelby",
+        "city": "Neoga",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.4771999998686,
+          39.2794000002952
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Calumet Energy Team LLC",
+        "operator": "IPA Operations Inc - Calumet",
+        "capacity_mw": 319.7,
+        "total_mw": 319.7,
+        "fuel_primary": "natural gas",
+        "county": "Cook",
+        "city": "Chicago",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.5562999996128,
+          41.6835000002656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pinckneyville",
+        "operator": "Union Electric Co - (MO)",
+        "capacity_mw": 316,
+        "total_mw": 316,
+        "fuel_primary": "natural gas",
+        "county": "Perry",
+        "city": "Pinckneyville",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3467000003649,
+          38.1114000003389
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "NRG Rockford I",
+        "operator": "Rockford Generation LLC",
+        "capacity_mw": 300.1,
+        "total_mw": 300.1,
+        "fuel_primary": "natural gas",
+        "county": "Winnebago",
+        "city": "Rockford",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.1012019999227,
+          42.2385579997381
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "University Park South",
+        "operator": "University Park Energy LLC",
+        "capacity_mw": 300,
+        "total_mw": 300,
+        "fuel_primary": "natural gas",
+        "county": "Will",
+        "city": "University Park",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.7531890003064,
+          41.4408929998732
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Crete Energy Venture LLC",
+        "operator": "Crete Energy Venture LLC",
+        "capacity_mw": 300,
+        "total_mw": 300,
+        "fuel_primary": "natural gas",
+        "county": "Will",
+        "city": "Crete",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.6187000002821,
+          41.4294439997477
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Raccoon Creek Energy Center",
+        "operator": "Union Electric Co - (MO)",
+        "capacity_mw": 300,
+        "total_mw": 300,
+        "fuel_primary": "natural gas",
+        "county": "Clay",
+        "city": "Flora",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.5391999996065,
+          38.6995999996519
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Southeast Chicago Energy Project",
+        "operator": "Exelon Power",
+        "capacity_mw": 296,
+        "total_mw": 296,
+        "fuel_primary": "natural gas",
+        "county": "Cook",
+        "city": "Chicago",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.5448999995683,
+          41.7180999998293
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "MEPI GT Facility",
+        "operator": "Midwest Electric Power Inc",
+        "capacity_mw": 239,
+        "total_mw": 239,
+        "fuel_primary": "natural gas",
+        "county": "Massac",
+        "city": "Joppa",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.8661000001426,
+          37.2174999996722
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gibson City Energy Center LLC",
+        "operator": "Mainline Generation LLC",
+        "capacity_mw": 228,
+        "total_mw": 228,
+        "fuel_primary": "natural gas",
+        "county": "Ford",
+        "city": "Gibson City",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.3987000001136,
+          40.4704999998935
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kinmundy",
+        "operator": "Union Electric Co - (MO)",
+        "capacity_mw": 206,
+        "total_mw": 206,
+        "fuel_primary": "natural gas",
+        "county": "Marion",
+        "city": "Patoka",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.0128000001482,
+          38.7618999997758
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Morris Cogeneration LLC",
+        "operator": "Morris Cogeneration LLC",
+        "capacity_mw": 194,
+        "total_mw": 194,
+        "fuel_primary": "natural gas",
+        "county": "Grundy",
+        "city": "Morris",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.3327779998628,
+          41.4119439997455
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Tilton",
+        "operator": "Tilton Energy LLC",
+        "capacity_mw": 180.4,
+        "total_mw": 180.4,
+        "fuel_primary": "natural gas",
+        "county": "Vermilion",
+        "city": "Tilton",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.6538179995843,
+          40.106125000172
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Alsey",
+        "operator": "Prairie Power, Inc",
+        "capacity_mw": 163,
+        "total_mw": 163,
+        "fuel_primary": "natural gas",
+        "county": "Scott",
+        "city": "Alsey",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.4360200002668,
+          39.5697709999291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "NRG Rockford II Energy Center",
+        "operator": "Rockford Generation LLC",
+        "capacity_mw": 160.9,
+        "total_mw": 160.9,
+        "fuel_primary": "natural gas",
+        "county": "Winnebago",
+        "city": "Rockford",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.1010999998154,
+          42.2382999999889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Marion",
+        "operator": "Southern Illinois Power Coop",
+        "capacity_mw": 140,
+        "total_mw": 430,
+        "fuel_primary": "coal",
+        "county": "Williamson",
+        "city": "Marion",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.9531140003951,
+          37.619746999888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Interstate",
+        "operator": "City of Springfield - (IL)",
+        "capacity_mw": 112,
+        "total_mw": 112,
+        "fuel_primary": "natural gas",
+        "county": "Sangamon",
+        "city": "Springfield",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5890999997515,
+          39.8232999998006
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "University of Illinois Abbott Power Plt",
+        "operator": "University of Illinois",
+        "capacity_mw": 82,
+        "total_mw": 82,
+        "fuel_primary": "natural gas",
+        "county": "Champaign",
+        "city": "Champaign",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2415280001761,
+          40.1051689996735
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Moline",
+        "operator": "MidAmerican Energy Co",
+        "capacity_mw": 66.7,
+        "total_mw": 69.9,
+        "fuel_primary": "natural gas",
+        "county": "Rock Island",
+        "city": "Moline",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.534021000112,
+          41.5099590001831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "University of Illinois Cogen Facility",
+        "operator": "University of Illinois",
+        "capacity_mw": 55.7,
+        "total_mw": 55.7,
+        "fuel_primary": "natural gas",
+        "county": "Cook",
+        "city": "Chicago",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.6523999999252,
+          41.8675000003188
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Freedom Power Project",
+        "operator": "Southwestern Electric Coop Inc - (IL)",
+        "capacity_mw": 45,
+        "total_mw": 45,
+        "fuel_primary": "natural gas",
+        "county": "Fayette",
+        "city": "St. Elmo",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "MISO",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.858979999913,
+          39.1033329998835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Princeton (IL)",
+        "operator": "City of Princeton - (IL)",
+        "capacity_mw": 37.7,
+        "total_mw": 37.7,
+        "fuel_primary": "natural gas",
+        "county": "Bureau",
+        "city": "Princeton",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.4648719997718,
+          41.3755280001259
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Archer Daniels Midland Peoria",
+        "operator": "Archer Daniels Midland Co",
+        "capacity_mw": 30,
+        "total_mw": 30,
+        "fuel_primary": "natural gas",
+        "county": "Peoria",
+        "city": "Peoria",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "img/plants/archer-daniels-midland-peoria.jpg",
+        "photo_credit": "Joe K Gage, CC BY-SA 2.0, via Wikimedia Commons"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.6049110000306,
+          40.6771879997937
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Winnetka",
+        "operator": "Village of Winnetka - (IL)",
+        "capacity_mw": 28.2,
+        "total_mw": 33.4,
+        "fuel_primary": "natural gas",
+        "county": "Cook",
+        "city": "Winnetka",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.7310250002519,
+          42.1155889998903
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Geneva Generation Facility",
+        "operator": "City of Geneva- (IL)",
+        "capacity_mw": 27,
+        "total_mw": 27,
+        "fuel_primary": "natural gas",
+        "county": "Kane",
+        "city": "Geneva",
+        "source": "EIA Form 860, via ArcGIS",
+        "market": "PJM",
+        "photo": "",
+        "photo_credit": ""
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2711000003402,
+          41.8911000002167
+        ]
+      }
+    }
+  ]
+}

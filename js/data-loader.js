@@ -64,7 +64,8 @@ var DataLoader = (function () {
     'data/geojson/il_counties.geojson',
     'data/production/county_production.json',
     'data/regulatory/regulatory_framework.json',
-    'data/production/historical_production.json'
+    'data/production/historical_production.json',
+    'data/production/well_counts_by_county.json'
   ];
 
   // Infrastructure files — loaded after core; failure is non-fatal
@@ -92,6 +93,7 @@ var DataLoader = (function () {
       state.production = coreResults[1];
       state.regulatory = coreResults[2];
       state.historical = coreResults[3];
+      state.wellCounts = coreResults[4];
 
       attachProductionToCounties();
       state.loaded = true;

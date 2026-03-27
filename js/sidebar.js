@@ -8,6 +8,7 @@ var Sidebar = (function () {
     drawSparkline(data);
     populateCountyFilter(data);
     renderObstacles(data);
+    renderTaxRevenue(data);
     renderStrengths(data);
     // Infrastructure data may not be available yet (async phase 2)
     if (data.infrastructure) renderDownstream(data);
@@ -209,6 +210,88 @@ var Sidebar = (function () {
 
   function renderStrengths(data) {
     renderPolicyList('strengths-list', data.regulatory.strengths, 'caveat', 'Note: ');
+  }
+
+  /* --- Tax & Revenue --- */
+  function renderTaxRevenue(data) {
+    var container = document.getElementById('tax-revenue-list');
+    if (!container) return;
+    var tax = data.regulatory.tax_and_revenue;
+    if (!tax) return;
+
+    // No severance tax
+    var sevDetails = document.createElement('details');
+    sevDetails.className = 'collapsible';
+    var sevSummary = document.createElement('summary');
+    sevSummary.textContent = 'No Severance Tax';
+    sevDetails.appendChild(sevSummary);
+    var sevContent = createEl('div', 'collapsible__content');
+    sevContent.appendChild(createEl('p', 'policy-item__summary',
+      tax.severance_tax.note +
+      ' Most oil-producing states levy 2–8% severance taxes on extracted resources.'));
+    sevContent.appendChild(createEl('p', 'policy-item__source',
+      'Source: ' + tax.severance_tax.source));
+    sevDetails.appendChild(sevContent);
+    container.appendChild(sevDetails);
+
+    // Production assessment
+    var paDetails = document.createElement('details');
+    paDetails.className = 'collapsible';
+    var paSummary = document.createElement('summary');
+    paSummary.textContent = 'Production Assessment (0.1%)';
+    paDetails.appendChild(paSummary);
+    var paContent = createEl('div', 'collapsible__content');
+    paContent.appendChild(createEl('p', 'policy-item__summary',
+      tax.production_assessment.description));
+    paContent.appendChild(createTaggedText('p', 'policy-item__source',
+      tax.production_assessment.confidence));
+    paContent.appendChild(createEl('p', 'policy-item__source',
+      'Source: ' + tax.production_assessment.source));
+    paDetails.appendChild(paContent);
+    container.appendChild(paDetails);
+
+    // HVHF tax
+    var hvDetails = document.createElement('details');
+    hvDetails.className = 'collapsible';
+    var hvSummary = document.createElement('summary');
+    hvSummary.textContent = 'Fracking Tax (3–6% — $0 collected)';
+    hvDetails.appendChild(hvSummary);
+    var hvContent = createEl('div', 'collapsible__content');
+    hvContent.appendChild(createEl('p', 'policy-item__summary',
+      tax.hvhf_tax.description + ' ' + tax.hvhf_tax.note));
+    hvContent.appendChild(createEl('p', 'policy-item__source',
+      'Source: ' + tax.hvhf_tax.source));
+    hvDetails.appendChild(hvContent);
+    container.appendChild(hvDetails);
+
+    // Property tax
+    var ptDetails = document.createElement('details');
+    ptDetails.className = 'collapsible';
+    var ptSummary = document.createElement('summary');
+    ptSummary.textContent = 'Local Property Tax on Reserves';
+    ptDetails.appendChild(ptSummary);
+    var ptContent = createEl('div', 'collapsible__content');
+    ptContent.appendChild(createEl('p', 'policy-item__summary',
+      tax.property_tax.description + ' ' + tax.property_tax.note));
+
+    var ptMetrics = createEl('div', 'metrics');
+    var ptM1 = createEl('div', 'metric');
+    ptM1.appendChild(createEl('div', 'metric__value',
+      '$' + DataLoader.formatNumber(tax.property_tax.total_2007_2023_usd / 1000000) + 'M'));
+    ptM1.appendChild(createEl('div', 'metric__label', 'total (2007–2023)'));
+    ptMetrics.appendChild(ptM1);
+    var ptM2 = createEl('div', 'metric');
+    ptM2.appendChild(createEl('div', 'metric__value', '~' + tax.property_tax.school_share_pct + '%'));
+    ptM2.appendChild(createEl('div', 'metric__label', 'to K–12 schools'));
+    ptMetrics.appendChild(ptM2);
+    ptContent.appendChild(ptMetrics);
+
+    ptContent.appendChild(createTaggedText('p', 'policy-item__source',
+      tax.property_tax.confidence));
+    ptContent.appendChild(createEl('p', 'policy-item__source',
+      'Source: ' + tax.property_tax.source.split(',')[0]));
+    ptDetails.appendChild(ptContent);
+    container.appendChild(ptDetails);
   }
 
   /* --- Downstream & Generation --- */
